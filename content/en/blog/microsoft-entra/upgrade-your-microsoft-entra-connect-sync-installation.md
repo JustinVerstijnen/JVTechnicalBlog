@@ -4,7 +4,8 @@ slug: "upgrade-your-microsoft-entra-connect-sync-installation"
 date: 2026-12-01
 tags:
 - Step by Step guides
-categories: []
+categories:
+- Microsoft Entra
 description: "Check your Microsoft Entra Connect Sync version, upgrade to a supported release, and enable application-based authentication before April 7, 2027."
 hidden: false
 ---
