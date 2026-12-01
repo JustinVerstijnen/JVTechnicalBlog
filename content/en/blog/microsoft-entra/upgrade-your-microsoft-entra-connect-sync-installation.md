@@ -6,7 +6,7 @@ tags:
 - Step by Step guides
 categories:
 - Microsoft Entra
-description: "Check your Microsoft Entra Connect Sync version, upgrade to a supported release, and enable application-based authentication before April 7, 2027."
+description: "Check your Microsoft Entra Connect Sync version, upgrade to a supported release, and enable application-based authentication before April 7, 2027. In this guide, I will dive into how to solve those 2 before the retirement date."
 hidden: false
 ---
 
@@ -107,6 +107,8 @@ You can also check this in the GUI in the Microsoft Entra Connect wizard by foll
 When application-based authentication is configured, the configuration contains an application client ID and certificate information. When legacy authentication is still used, the configuration shows the connector account name instead and further action is needed to prevent outage at or around the April 7 date.
 
 If you updated the Microsoft Entra Connect Sync software in the last 12 months from today, big change you already updated this connector type but better safe than sorry.
+
+{{< ads >}}
 
 ---
 
