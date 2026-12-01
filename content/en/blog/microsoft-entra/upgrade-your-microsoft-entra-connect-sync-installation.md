@@ -191,6 +191,8 @@ The expected result is:
 ConnectorIdentityType : Application
 {{< /card >}}
 
+If this shows `Application`, we have updated the authentication correctly. If this still shows `ServiceAccount`, something went wrong and try following the steps again, maybe you missed something.
+
 ---
 
 ## Step 6: Test synchronization
