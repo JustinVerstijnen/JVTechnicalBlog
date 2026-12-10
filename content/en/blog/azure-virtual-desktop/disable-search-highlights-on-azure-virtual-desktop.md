@@ -1,7 +1,7 @@
 ---
 title: "Disable Search Highlights on Azure Virtual Desktop"
 slug: "disable-search-highlights-azure-virtual-desktop"
-date: 2026-12-10
+date: 2027-01-10
 tags:
 - Step by Step Guides
 categories:
