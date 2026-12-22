@@ -38,7 +38,7 @@ Some common details inside headers include:
 
 An header is a big pile of text, and looks like this, but shortened to the first 20 lines:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 Received: from AMBPR09MB8182.EURP09.PROD.OUTLOOK.COM (2001:db8:10::17)
  by AS2PR09MB6215.EURP09.PROD.OUTLOOK.COM (2001:db8:10::14) with
  Microsoft SMTP Server (version=TLS1_2,
@@ -137,7 +137,7 @@ SPF validates whether the sending mail server is authorized to send email for th
 
 Example:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 spf=pass
 {{< /card >}}
 
@@ -149,7 +149,7 @@ DKIM validates the digital signature attached to the message.
 
 Example:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 dkim=pass
 {{< /card >}}
 
@@ -161,7 +161,7 @@ DMARC combines SPF and DKIM alignment checks and determines how receiving system
 
 Example:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 dmarc=pass
 {{< /card >}}
 
@@ -182,7 +182,7 @@ One commonly analyzed value is the Spam Confidence Level (SCL).
 
 You may also see verdict values such as:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 SFV:SPM
 {{< /card >}}
 
@@ -190,7 +190,7 @@ This indicates Microsoft classified the message as spam.
 
 Another example:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 SFV:SKS
 {{< /card >}}
 

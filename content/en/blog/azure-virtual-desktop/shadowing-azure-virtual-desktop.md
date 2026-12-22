@@ -66,7 +66,7 @@ Now we have to give the user group permissions to use Shadow on the AVD session 
 
 Change the group name on Line 1 and the Permissions preset on Line 2 to your own values and execute this script on every session host you use.
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $groupname = "JV\JV-SG-U-AVD-Admins" # The name of the group to add
 $PermissionPreSet = "2" # Corresponds with the setting numbers in the GUI
 
@@ -80,7 +80,7 @@ You can also use Group Policy and Microsoft Intune to execute a script remotely.
 
 Before we can execute the script using Group Policy, we need to save the script on a shared location. For example:
 
-{{< card code=true header="**Bash**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 \\justinverstijnen.nl\SYSVOL\justinverstijnen.nl\scripts
 {{< /card >}}
 
@@ -106,13 +106,13 @@ Configure the action like this.
 
 Program/script:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 PowerShell.exe
 {{< /card >}}
 
 Add arguments (optional):
 
-{{< card code=true header="**Bash**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 -ExecutionPolicy Bypass -File "\\justinverstijnen.nl\SYSVOL\justinverstijnen.nl\scripts\Shadowing AVD\JV-SCR-D-WIN-AVDShadowing.ps1"
 {{< /card >}}
 
@@ -160,7 +160,7 @@ Now the AVD session hosts must now be rebooted to apply this script and to apply
 
 Now you can setup a shadow session from your management server to your AVD session hosts using this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 mstsc /v:vm-jv-vm-0 /control /shadow:2 /noconsentprompt
 {{< /card >}}
 

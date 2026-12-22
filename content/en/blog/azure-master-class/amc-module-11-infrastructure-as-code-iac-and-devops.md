@@ -144,7 +144,7 @@ To deploy directly to Azure from VS Code, you'll need the Azure CLI. If you don'
 
 Once installed, log in to Azure using the following command in your terminal:
 
-{{< card code=true header="BASH" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 az login
 {{< /card >}}
 
@@ -155,7 +155,7 @@ az login
 
 Example Bicep template:
 
-{{< card code=true header="BICEP" lang="bicep" >}}
+{{< card code=true header="Bicep" lang="bicep" >}}
 resource myStorageAccount 'Microsoft.Storage/storageAccounts@2021-04-01' = {
   name: 'mystorageaccount001'
   location: 'East US'
@@ -179,7 +179,7 @@ To deploy the Bicep template directly from VS Code, you can use the Azure CLI in
 1. Open the Terminal in VS Code by navigating to Terminal -> New Terminal or pressing Ctrl + (backtick).
 2. Run the following command to deploy the Bicep template:
 
-{{< card code=true header="BASH" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 az deployment group create --resource-group *YourResourceGroupName* --template-file storage-account.bicep
 {{< /card >}}
 
@@ -196,7 +196,7 @@ Once the deployment command is successfully executed, we can verify the deployme
 
 Alternatively, we can check the deployment using the Azure CLI:
 
-{{< card code=true header="BASH" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 az storage account show --name mystorageaccount001 --resource-group *YourResourceGroupName*
 {{< /card >}}
 
@@ -204,7 +204,7 @@ az storage account show --name mystorageaccount001 --resource-group *YourResourc
 
 If we need to make changes to your template (e.g., changing the SKU or location), simply edit the Bicep file and redeploy it using the same command:
 
-{{< card code=true header="BASH" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 az deployment group create --resource-group &lt;YourResourceGroupName> --template-file storage-account.bicep
 {{< /card >}}
 
@@ -214,7 +214,7 @@ Azure will handle the update automatically.
 
 If you ever need to generate a traditional ARM template (JSON), we can compile the Bicep file to JSON using the following command in VS Code's terminal:
 
-{{< card code=true header="BASH" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 bicep build storage-account.bicep
 {{< /card >}}
 
@@ -255,7 +255,7 @@ If you don't already have Terraform installed, follow these steps to install it:
 2. Download and install the appropriate version of Terraform for your operating system.
 3. Verify the installation by running the following command in your terminal:
 
-{{< card code=true header="BASH" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 terraform --version
 {{< /card >}}
 
@@ -267,7 +267,7 @@ You will also need the Azure CLI installed to interact with Azure. Follow the in
 
 Once installed, log in to Azure by running:
 
-{{< card code=true header="BASH" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 az login
 {{< /card >}}
 
@@ -311,7 +311,7 @@ Before deploying your resources, you need to initialize Terraform. Initializatio
 1. Open the Terminal in VS Code by navigating to Terminal -> New Terminal or pressing Ctrl + (backtick).
 2. Run the following command to initialize the Terraform configuration:
 
-{{< card code=true header="BASH" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 terraform init
 {{< /card >}}
 
@@ -323,7 +323,7 @@ Once the configuration is initialized, you can run a terraform plan to preview t
 
 Run the following command in the terminal:
 
-{{< card code=true header="BASH" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 terraform plan
 {{< /card >}}
 
@@ -335,7 +335,7 @@ Once you're happy with the plan, you can apply the configuration to deploy the r
 
 1. Run the following command to apply the Terraform configuration:
 
-{{< card code=true header="BASH" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 terraform apply
 {{< /card >}}
 
@@ -354,13 +354,13 @@ Once the Terraform apply process completes, you can verify the deployment in the
 
 If you need to make changes (e.g., update the account tier of the storage account), simply edit the `main.tf` file, then run:
 
-{{< card code=true header="BASH" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 terraform plan
 {{< /card >}}
 
 This will show you the changes Terraform will make. If everything looks good, run:
 
-{{< card code=true header="BASH" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 terraform apply
 {{< /card >}}
 
@@ -368,7 +368,7 @@ terraform apply
 
 If you no longer need the resources and want to clean them up, you can run the following command to destroy the resources created by Terraform:
 
-{{< card code=true header="BASH" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 terraform destroy
 {{< /card >}}
 

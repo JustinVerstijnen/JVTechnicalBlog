@@ -50,7 +50,7 @@ Let's start by defining your CSS template. I have made an somewhat simpler templ
 
 This is my full CSS file, where I have commented and so numbered the sections to show what options/classes define what on the page:
 
-{{< card code=true header="**CSS**" lang="css" >}}
+{{< card code=true header="Plain text" lang="css" >}}
 /* 1. Link colors */
 a,
 a:link

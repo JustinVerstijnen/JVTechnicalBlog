@@ -70,7 +70,7 @@ All the options are:
 
 You can also set this in the registry with this command:
 
-{{< card code=true header="**cmd**" lang="cmd" >}}
+{{< card code=true header="cmd" lang="cmd" >}}
 reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" /v Shadow /t REG_DWORD /d 2 /f
 {{< /card >}}
 
@@ -120,7 +120,7 @@ Now we have to give the user group permission to use Shadow on the AVD session h
 
 The script we need to deploy looks like this:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $GroupName = "Administrators"
 $PermissionPreSet = [uint32]2
 
@@ -168,7 +168,7 @@ Now you can set up a shadow session by logging in with your administrator accoun
 
 Here, you can log in with your administrator account and then set up a shadow session by running this command:
 
-{{< card code=true header="**cmd**" lang="cmd" >}}
+{{< card code=true header="cmd" lang="cmd" >}}
 mstsc /v:vm-jv-sh-1 /control /shadow:2 /noconsentprompt
 {{< /card >}}
 
@@ -178,7 +178,7 @@ First, we need to know which session ID is assigned to the user we want to take 
 
 Or by simply entering this in the same CMD window:
 
-{{< card code=true header="**cmd**" lang="cmd" >}}
+{{< card code=true header="cmd" lang="cmd" >}}
 qwinsta
 {{< /card >}}
 
@@ -188,7 +188,7 @@ The session ID is 2, so we can use it in our command. Run this command from an e
 
 [![jv-media-8523-af68f2d81ceb.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/shadowing-entra-id-azure-virtual-desktop/jv-media-8523-af68f2d81ceb.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/shadowing-entra-id-azure-virtual-desktop/jv-media-8523-af68f2d81ceb.png)
 
-{{< card code=true header="**cmd**" lang="cmd" >}}
+{{< card code=true header="cmd" lang="cmd" >}}
 mstsc /v:vm-jv-sh-1 /control /shadow:2 /noconsentprompt
 {{< /card >}}
 

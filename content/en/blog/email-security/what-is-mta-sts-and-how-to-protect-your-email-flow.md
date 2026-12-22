@@ -75,7 +75,7 @@ For the policy we can use Azure Static Web Apps or Azure Functions to publish th
 
 We log into our DNS hosting environment and we have to create a TXT record there. This must look like this:
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 _mta-sts.yourdomain.com. 3600 IN TXT v=STSv1; id=20250101000000Z;
 {{< /card >}}
 
@@ -87,7 +87,7 @@ Tip: you can use my (Microsoft 365) DNS Record Generator tool for customizing yo
 
 I have logged in into the DNS hosting and added my TXT record there. My record looks like this:
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 _mta-sts.justinverstijnen.nl. 3600 IN TXT v=STSv1; id=20250511000000Z;
 {{< /card >}}
 
@@ -101,7 +101,7 @@ The domain is automatically added by the DNS protocol and from v=STSv1 to the 0'
 
 Now we must configure the policy for MTA-STS. We start by creating the TXT file and defining our policy. The TXT file must contain the information below:
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 version: STSv1
 mode: enforce
 mx: justinverstijnen-nl.r-v1.mx.microsoft
@@ -326,7 +326,7 @@ Go to your DNS hosting service and login. Then go to your DNS records overview.
 
 Create a new CNAME record with the name "mta-sts" and paste the value you copied from the Azure Portal. Add a dot "." to the value of the record because it is a external domain. In my case, the value is:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 orange-coast-05c818d03.6.azurestaticapps.net.
 {{< /card >}}
 
@@ -369,7 +369,7 @@ Create the app by finishing the wizard.
 
 After creating the app, we must do a change to the host.json file in the Azure Function. Paste the code below on the first part of the json file:
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 {
   "version": "2.0",
   "extensions": {
@@ -391,7 +391,7 @@ Select the HTTP trigger, give it a name and select the "Anonymous" authorization
 
 Now we can paste some code into the function. We have to wrap this into a .NET website:
 
-{{< card code=true header="**csharp**" lang="csharp" >}}
+{{< card code=true header="Plain text" lang="csharp" >}}
 #r "Newtonsoft.Json"
 
 using System.Net;

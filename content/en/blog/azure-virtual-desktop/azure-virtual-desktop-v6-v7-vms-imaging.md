@@ -200,7 +200,7 @@ This can take some minutes, up to 30 minutes in some of my cases.
 
 If you want, you can check the VM support of your image using this simple Azure PowerShell scipt:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $rg = "your resourcegroup"
 $gallery = "your gallery"
 $imageDef = "your image definition"

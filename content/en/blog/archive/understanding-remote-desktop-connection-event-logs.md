@@ -200,7 +200,7 @@ Not every environment produces every event in this exact order. Audit policy, Wi
 
 The following read-only PowerShell command retrieves relevant Security events from the last seven days:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $StartTime = (Get-Date).AddDays(-7)
 $EventIds = 4624, 4625, 4634, 4647, 4648, 4778, 4779
 
@@ -214,7 +214,7 @@ Get-WinEvent -FilterHashtable @{
 
 To retrieve session lifecycle events from the Remote Desktop Services operational log:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $StartTime = (Get-Date).AddDays(-7)
 $LogName = 'Microsoft-Windows-TerminalServices-LocalSessionManager/Operational'
 $EventIds = 21, 22, 23, 25, 40
@@ -229,7 +229,7 @@ Get-WinEvent -FilterHashtable @{
 
 For authentication events from RemoteConnectionManager:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $StartTime = (Get-Date).AddDays(-7)
 $LogName = 'Microsoft-Windows-TerminalServices-RemoteConnectionManager/Operational'
 
@@ -243,7 +243,7 @@ Get-WinEvent -FilterHashtable @{
 
 To retrieve RdpCoreTS events:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $StartTime = (Get-Date).AddDays(-7)
 $LogName = 'Microsoft-Windows-RemoteDesktopServices-RdpCoreTS/Operational'
 $EventIds = 98, 131

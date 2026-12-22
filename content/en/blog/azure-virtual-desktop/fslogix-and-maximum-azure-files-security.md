@@ -19,7 +19,7 @@ We can also run the SMB security on the Maximum security preset in the Azure Por
 
 This will only allow the AES-256-GCM SMB Channel encryption, but Windows 11 defaults to the 128 version only. We now have to tell Windows to use the better secured 256 version instead, otherwise the storage account blocks your requests and logging in isn't possible. I will do this through Intune, but you could do this with Group Policy in the same manner or with PowerShell.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-SmbClientConfiguration -EncryptionCiphers "AES_256_GCM" -Confirm:$false
 {{< /card >}}
 
@@ -42,13 +42,13 @@ Both of these options are in different categories in Intune, altough they partly
 
 Set the Encryption to "Enabled" and paste this line into the Cipher Suites field:
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 AES_256_GCM
 {{< /card >}}
 
 If you still want to use more ciphers as backup options, you can add every cipher to a new item in Intune, where the top Cipher is used first.
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 AES_256_GCM
 AES_256_CCM
 AES_128_GCM

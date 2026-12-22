@@ -92,7 +92,7 @@ Configure the following setting:
 
 After applying the policy, restart the session host or run the command below to update the latest settings:
 
-{{< card code=true header="**PowerShell**" lang="PowerShell" >}}
+{{< card code=true header="PowerShell" lang="PowerShell" >}}
 gpupdate /force
 {{< /card >}}
 
@@ -100,7 +100,7 @@ gpupdate /force
 
 When you want to configure time zone redirection through the registry for scripting purposes, execute the following command from an elevated Command Prompt or PowerShell session:
 
-{{< card code=true header="**cmd**" lang="cmd" >}}
+{{< card code=true header="cmd" lang="cmd" >}}
 reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" /v fEnableTimeZoneRedirection /t REG_DWORD /d 1 /f
 {{< /card >}}
 
@@ -138,14 +138,14 @@ After applying the setting, sign out of the existing Azure Virtual Desktop sessi
 
 Inside the AVD session, open PowerShell and run:
 
-{{< card code=true header="**PowerShell**" lang="PowerShell" >}}
+{{< card code=true header="PowerShell" lang="PowerShell" >}}
 Get-TimeZone
 Get-Date
 {{< /card >}}
 
 You can also use the following command to display only the configured Windows time zone identifier:
 
-{{< card code=true header="**cmd**" lang="cmd" >}}
+{{< card code=true header="cmd" lang="cmd" >}}
 tzutil /g
 {{< /card >}}
 

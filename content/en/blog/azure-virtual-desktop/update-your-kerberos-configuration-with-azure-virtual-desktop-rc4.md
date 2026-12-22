@@ -64,7 +64,7 @@ To check different server connections in your Active Directory for other resourc
 
 Replace "servername" with the actual file server you connect to.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 klist get cifs/servername
 {{< /card >}}
 
@@ -76,7 +76,7 @@ This returns the information about the current Kerberos ticket, and as you can s
 
 You can also retrieve all current tickets on your computer to check all tickets for their encryption protocol with this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 klist
 {{< /card >}}
 
@@ -93,7 +93,7 @@ In our Active Directory, we can audit if RC4 encryption is being used. The best 
 
 You can also use this PowerShell one-liner to get all RC4 events in the last 30 days.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4768,4769; StartTime=(Get-Date).AddDays(-30); EndTime=(Get-Date)} | Select-Object TimeCreated, Id, MachineName, Message | Format-Table -AutoSize -Wrap
 {{< /card >}}
 

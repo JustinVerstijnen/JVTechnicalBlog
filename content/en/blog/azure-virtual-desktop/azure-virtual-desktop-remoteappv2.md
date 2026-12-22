@@ -35,7 +35,7 @@ We can do this manually or through a Powershell script which you can deploy with
 - **Value name**: EnableRemoteAppV2
 - **Value data**: 1
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $registryPath = "HKLM:\Software\Policies\Microsoft\Windows NT\Terminal Services"
 
 if (-not (Test-Path $registryPath)) {

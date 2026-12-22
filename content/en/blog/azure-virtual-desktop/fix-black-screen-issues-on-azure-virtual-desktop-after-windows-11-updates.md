@@ -90,7 +90,7 @@ Open the rollback policy and set it to Disabled. This disables the Windows chang
 
 You can force a Group Policy refresh on the client side using:
 
-{{< card code=true header="**cmd**" lang="cmd" >}}
+{{< card code=true header="cmd" lang="cmd" >}}
 gpupdate /force
 {{< /card >}}
 
@@ -116,7 +116,7 @@ On the black login screen. open Task Manager using:
 
 Click `Run new task` and enter:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 explorer.exe
 {{< /card >}}
 

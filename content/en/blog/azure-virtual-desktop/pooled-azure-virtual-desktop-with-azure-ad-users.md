@@ -148,7 +148,7 @@ Go to Microsoft Entra and then to groups:
 
 Create a new "Dynamic Device" security group and add the following query:
 
-{{< card code=true header="**DYNAMIC MEMBERSHIP RULE**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 (device.displayName -startsWith "jv-vm-avd") and (device.deviceModel -eq "Virtual Machine") and (device.managementType -eq "MDM")
 {{< /card >}}
 
@@ -229,7 +229,7 @@ We now have to create a Powershell script to connect the session hosts to our st
 
 In this script, there is an credential created to access the storage account, an registery key to enable the credential in the profile and an additional registery key if you use Windows 11 22H2 to make it work.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 # PARAMETERS
 # Change these 3 settings to your own settings
 

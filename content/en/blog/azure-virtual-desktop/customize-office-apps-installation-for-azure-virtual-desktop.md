@@ -91,7 +91,7 @@ Here we can disable apps our users don't need like the old Outlook or Access/Pub
 
 I prefer to install Onedrive manually myself to install it machine-wide. You do this by downloading Onedrive and then executing it with this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 OneDriveSetup.exe /allusers
 {{< /card >}}
 
@@ -223,7 +223,7 @@ This opens CMD directly in this folder:
 
 Now execute this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 setup.exe /configure *yourcustomizedfile*.xml
 {{< /card >}}
 

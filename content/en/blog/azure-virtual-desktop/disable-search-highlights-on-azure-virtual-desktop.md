@@ -111,7 +111,7 @@ Then click Apply and OK. Computers may need a re-login or reboot for the policy 
 
 You may not want to do this, but you can also configure this setting through Registry, so you know which key is altered with the Intune or Group Policy change. Make sure to run this command with administrative permissions as we need to change the HKLM hive.
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "EnableDynamicContentInWSB" /t REG_DWORD /d 0 /f
 {{< /card >}}
 

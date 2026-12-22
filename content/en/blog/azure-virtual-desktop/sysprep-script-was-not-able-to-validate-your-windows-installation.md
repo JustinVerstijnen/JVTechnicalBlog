@@ -76,7 +76,7 @@ Using the script is simple. [Download the script from GitHub](https://github.com
 
 After opening PowerShell ISE as Administrator, open the script and first run this command to be able to run scripts for the duration of this PowerShell window:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-ExecutionPolicy Unrestricted -Scope Process -Force
 {{< /card >}}
 

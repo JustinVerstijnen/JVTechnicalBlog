@@ -34,7 +34,7 @@ This issue occurred in the local Windows App before sign-in. It is **not** the s
 
 As the Windows App did not show an error message, my first step was to check the application logs. I found the most detailed logs of this app not in the Event Viewer, but in this folder below:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 %temp%\DiagOutputDir\Windows365\Logs
 {{< /card >}}
 
@@ -44,7 +44,7 @@ Open File Explorer, paste the path into the address bar and look for the log fil
 
 In my case, the following errors existed at the bottom of the file:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 [2026-10-11 09:46:21.549] [async_logger] [error] [WebView2Host] Status=Failed;Message=Create Webview2 host failed with hresult:-2147024894
 [2026-10-11 09:46:21.549] [async_logger] [error] Failed to create webview host for loading view.
 {{< /card >}}
@@ -57,7 +57,7 @@ The error code `-2147024894` corresponds to `0x80070002`, which means `The syste
 
 My next step was to check the registered version of Microsoft Edge WebView2 Runtime. I used the following PowerShell commands to pull the current version of Webview2 and also checks if Webview2 is correctly installed:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $Webview2 = "{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
 $Webview2Path = "HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\$Webview2"
 Get-ItemProperty -LiteralPath $Webview2Path | Select-Object pv
@@ -65,7 +65,7 @@ Get-ItemProperty -LiteralPath $Webview2Path | Select-Object pv
 
 The `pv` value shows the registered WebView2 version which applications want to run in the background. In my case, PowerShell returned:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 pv
 --------------
 154.0.4258.62
@@ -73,7 +73,7 @@ pv
 
 I then checked the WebView2 installation folder:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 C:\Program Files (x86)\Microsoft\EdgeWebView\Application
 {{< /card >}}
 

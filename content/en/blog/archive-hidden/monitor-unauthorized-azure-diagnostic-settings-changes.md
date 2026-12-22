@@ -125,7 +125,7 @@ Open the Log Analytics workspace and select **Logs**.
 
 Run the following KQL query:
 
-{{< card code=true header="**KQL**" lang="kusto" >}}
+{{< card code=true header="KQL" lang="kusto" >}}
 AzureActivity
 | where TimeGenerated > ago(24h)
 | summarize Events = count(), LastEvent = max(TimeGenerated) by SubscriptionId
@@ -162,7 +162,7 @@ For this guide we will look for two control-plane operations:
 
 We can search for them using this complete KQL query:
 
-{{< card code=true header="**KQL**" lang="kusto" >}}
+{{< card code=true header="KQL" lang="kusto" >}}
 AzureActivity
 | where TimeGenerated > ago(7d)
 | where CategoryValue =~ "Administrative"
@@ -211,7 +211,7 @@ The first query also displays operations that were started or failed. For a moni
 
 Run the following query:
 
-{{< card code=true header="**KQL**" lang="kusto" >}}
+{{< card code=true header="KQL" lang="kusto" >}}
 AzureActivity
 | where TimeGenerated > ago(7d)
 | where CategoryValue =~ "Administrative"
@@ -245,7 +245,7 @@ One way to prioritize unexpected changes is to compare the recorded caller again
 
 The following example uses a **demonstration allowlist**. Replace the sample values with your own identities before running it.
 
-{{< card code=true header="**KQL**" lang="kusto" >}}
+{{< card code=true header="KQL" lang="kusto" >}}
 let ApprovedCallers = dynamic([
     "azure-deployment@contoso.com",
     "security-admin@contoso.com"
@@ -287,7 +287,7 @@ Open the Log Analytics workspace, go to **Logs** and run the successful-changes 
 
 Use this complete KQL query for the alert. It returns **one row per detected operation**, which works well when using the **Table rows** measurement.
 
-{{< card code=true header="**KQL**" lang="kusto" >}}
+{{< card code=true header="KQL" lang="kusto" >}}
 AzureActivity
 | where TimeGenerated > ago(15m)
 | where CategoryValue =~ "Administrative"

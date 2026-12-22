@@ -82,7 +82,7 @@ Open PowerShell as Administrator on your Windows 11 device or Azure Virtual Desk
 
 The following script modifies the Windows Feature Management registry configuration. Test it on a non-production session host first.
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $Path = "HKLM:\SYSTEM\CurrentControlSet\Control\FeatureManagement\Overrides\14\1002834574"
 
 New-Item -Path $Path -Force | Out-Null
@@ -113,7 +113,7 @@ For an AVD environment, make sure all users have signed out and the session host
 
 You can then restart Windows normally or also using PowerShell:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Restart-Computer
 {{< /card >}}
 
@@ -127,7 +127,7 @@ Keep in mind that the initial implementation supports English and that Microsoft
 
 If you want to return to the default Windows feature configuration, you can remove the override. The following command deletes the specified registry override key. Only use it if the key was created for this test and does not contain other settings you need to preserve.
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $Path = "HKLM:\SYSTEM\CurrentControlSet\Control\FeatureManagement\Overrides\14\1002834574"
 
 Remove-Item -Path $Path -Recurse -Force

@@ -81,7 +81,7 @@ Configure the following settings:
 
 After applying the policy, restart the session host or run the command below to update the latest settings:
 
-{{< card code=true header="**PowerShell**" lang="PowerShell" >}}
+{{< card code=true header="PowerShell" lang="PowerShell" >}}
 gpupdate /force
 {{< /card >}}
 
@@ -91,7 +91,7 @@ The Intune and Group Policy settings are differnet, however the Intune setting i
 
 When you want to do this through registry in scripting needs, you can set this by executing this command, which edits the correct key:
 
-{{< card code=true header="**cmd**" lang="cmd" >}}
+{{< card code=true header="cmd" lang="cmd" >}}
 reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors" /v DisableLocation /t REG_DWORD /d 0 /f
 {{< /card >}}
 
@@ -109,7 +109,7 @@ Here on the tab "Device redirection", enable the option "Location service redire
 
 This setting configures the underlying RDP property, changes it from 0 to 1:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 redirectlocation:i:1
 {{< /card >}}
 

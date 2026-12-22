@@ -60,19 +60,19 @@ For installing this Microsoft Store applications, we use Winget. This is a built
 
 In this step we will prepare our environment for the script/solution. Every session host needs to have winget installed. If this is not installed yet, this command must be run once per session host:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe
 {{< /card >}}
 
 This will be done in a few seconds and installs winget on the machine. Then we need to get all the applications we want to install. You can search for applications using winget by using this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 winget search applicationname
 {{< /card >}}
 
 Where `applicationname` is the name of the application you want to search for. Let's say we want to lookup WhatsApp:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 winget search whatsapp
 
 Agree: Y
@@ -90,7 +90,7 @@ WhatsappTray                    D4koon.WhatsappTray           1.9.0.0           
 
 Now we have the ID of the correct application, which is `9NKSQGP7F2NH` for WhatsApp, we can install the WhatsApp Microsoft Store application with Winget with the following command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 winget install 9NKSQGP7F2NH --silent --accept-package-agreements --accept-source-agreements
 {{< /card >}}
 
@@ -104,7 +104,7 @@ Now you need to do this for every app you want to install, but be careful not to
 
 Now we know how to install your own chosen apps using winget, we can create a script which installs the applications for us. This script will be very easy to build and maintain. An example of a script I used in the past:
 
-{{< card code=true header="**Bash**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 rem WhatsApp
 winget install 9NKSQGP7F2NH --silent --accept-package-agreements --accept-source-agreements
 

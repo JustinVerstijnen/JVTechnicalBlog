@@ -58,7 +58,7 @@ Reports can also include issues related to:
 
 To use TLS-RPT, you publish a DNS TXT record on your domains:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 _smtp._tls.yourdomain.com TXT v=TLSRPTv1; rua=mailto:reports@yourdomain.com;
 {{< /card >}}
 
@@ -99,7 +99,7 @@ Now create a new **TXT record** with these parameters:
 
 **Name**
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 _smtp._tls
 {{< /card >}}
 
@@ -113,7 +113,7 @@ TXT
 
 **Value**
 
-{{< card code=true header="**Bash**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 v=TLSRPTv1; rua=mailto:reports@yourdomain.com;
 {{< /card >}}
 

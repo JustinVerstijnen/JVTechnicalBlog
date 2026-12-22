@@ -36,7 +36,7 @@ The underlying security mechanisms must be configured on any domain you own in m
 
 On all your domains, make sure you use an SPF record with a Hardfail policy active. If having stale/stand-by domains, configure the following:
 
-{{< card code=true header="**Plain text**" lang="text" >}}v=spf1 -all{{< /card >}}
+{{< card code=true header="Plain text" lang="text" >}}v=spf1 -all{{< /card >}}
 
 This says that no entity is trusted to send through your domain. Without this record, every entity on the internet is possibly trusted as you did not release any list of trusted senders. This depends on the configuration of recipients.
 
@@ -48,7 +48,7 @@ To configure SPF records for active domains, refer to my SPF guide:
 
 On all your domains, make sure you use an DMARC record with a reject policy active. If having stale/stand-by domains, configure the following:
 
-{{< card code=true header="**Plain text**" lang="text" >}}v=DMARC1; p=reject;{{< /card >}}
+{{< card code=true header="Plain text" lang="text" >}}v=DMARC1; p=reject;{{< /card >}}
 
 This will ensure that your domain is not available for spoofing anymore, as you released a policy that says: "If this domain is being used outside of my SPF and DKIM mechanisms, reject the email messages".
 

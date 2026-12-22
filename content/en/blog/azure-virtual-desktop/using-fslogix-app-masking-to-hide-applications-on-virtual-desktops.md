@@ -239,7 +239,7 @@ We are done and the files will be deployed the first time Group Policy is update
 
 Now I will do a manual Group Policy Update to force the files coming on my session host. Normally, this happens automatically every 90 to 120 minutes.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 gpupdate /force
 {{< /card >}}
 

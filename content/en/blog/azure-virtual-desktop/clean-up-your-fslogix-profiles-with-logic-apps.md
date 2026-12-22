@@ -158,7 +158,7 @@ And pick the "value" content of the "List Files" step.
 
 In the "Filter query" field, make sure you are in the advanced mode through the button below and paste this line:
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 @lessOrEquals(item()?['LastModified'], addDays(utcNow(), -180))
 {{< /card >}}
 
@@ -166,7 +166,7 @@ You can change the retention by changing the 180 number. This is the amount of d
 
 You could also use minutes for testing purposes which I do in my demonstration:
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 @lessOrEquals(item()?['LastModified'], addMinutes(utcNow(), -30))
 {{< /card >}}
 
@@ -269,7 +269,7 @@ Now the Output dynamic content should be under your email text, and that will be
 
 Now we have configured our Logic App and we want to test this. For the testing purpose, I have changed the rule in the "Filter Array" step to this:
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 @lessOrEquals(item()?['LastModified'], addMinutes(utcNow(), -30))
 {{< /card >}}
 

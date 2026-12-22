@@ -22,7 +22,7 @@ The script must be run at the machine where a user has just finished the login p
 
 I have just logged in into my demo environment with my testuser. We must specify the user as: "DOMAIN\user":
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-LogonDurationAnalysis @params
 cmdlet  at command pipeline position 1
 Supply values for the following parameters:
@@ -31,7 +31,7 @@ DomainUser: JV\test.user
 
 Then hit enter and the script will get all information from the event logs. It can generate some warnings about software not recognized, which is by design because they are actually not installed.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 WARNING: Unable to find network providers start event
 WARNING: Could not find Path-based Import events for source VMware DEM
 WARNING: Could not find Async Actions events for source VMware DEM

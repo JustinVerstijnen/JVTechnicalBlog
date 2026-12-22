@@ -37,7 +37,7 @@ The server must have the following software installed:
 
 You can install the Azure PowerShell module by executing this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module -Name Az -Repository PSGallery -Scope CurrentUser -Force
 {{< /card >}}
 
@@ -45,7 +45,7 @@ Install-Module -Name Az -Repository PSGallery -Scope CurrentUser -Force
 
 You can install the Azure Storage PowerShell module by executing this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module -Name Az.Storage -Repository PSGallery -Scope CurrentUser -Force
 {{< /card >}}
 
@@ -73,7 +73,7 @@ Navigate to the folder where your files are stored, right-click the folder and c
 
 Now go back to PowerShell ISE and type "cd" followed by a space and paste your script path.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 cd "C:\Users\justin-admin\Downloads\AzFilesHybrid"
 {{< /card >}}
 
@@ -87,7 +87,7 @@ This will directly navigate PowerShell to the module folder itself so we can exe
 
 Now copy the [whole script block of the Microsoft Webpage](https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-ad-ds-enable#run-join-azstorageaccount:~:text=executing%20the%20script.-,PowerShell,-Copy) or the altered and updated script block below and paste this into PowerShell ISE. We have to change the values before running this script. Change the values on line 9, 10, 11, 12 and 14.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Scope Process
 
 .\CopyToPSPath.ps1

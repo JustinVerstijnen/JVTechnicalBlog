@@ -44,7 +44,7 @@ Right-click on the empty space and select New -> Local Printer
 
 The select "Delete" as action and type in exactly the name of the printer to be deleted, in this case:
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 OneNote (Desktop)
 {{< /card >}}
 

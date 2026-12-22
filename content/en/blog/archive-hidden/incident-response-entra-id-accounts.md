@@ -334,7 +334,7 @@ Review all privileged role assignments.
 
 Use PowerShell to retrieve all administrative role assignments.
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-AzureAD
 
 Get-AzureADDirectoryRole | % {
@@ -371,7 +371,7 @@ Attackers sometimes create malicious Enterprise Applications or Service Principa
 
 Use Microsoft Graph PowerShell to review application permissions.
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-MgGraph -Scopes "Application.Read.All", "Directory.Read.All" -NoWelcome
 $now = Get-Date
 $permissionsLookup = @{}

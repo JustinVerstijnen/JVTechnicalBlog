@@ -71,7 +71,7 @@ You can find this on the last row of the table in the DNS MEGAtool. If the statu
 
 I have a simple script to configure SMTP DANE in Exchange Online PowerShell which also can be used:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $domain = "domain.com"
 Enable-DnssecForVerifiedDomain -DomainName $domain
 Start-Sleep -Seconds 20
@@ -92,7 +92,7 @@ The only way to enable those features at this moment are to configure those on E
 
 First, login into Exchange Online Powershell:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-ExchangeOnline
 {{< /card >}}
 
@@ -106,7 +106,7 @@ Login with your credentials, and we are ready.
 
 We have to enable DNSSEC to each of our domains managed in Microsoft 365. In my environment, I have only one domain. Run the following command to enable DNSSEC:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Enable-DnssecForVerifiedDomain -DomainName "justinverstijnen.nl"
 {{< /card >}}
 
@@ -120,7 +120,7 @@ The output of the command gives us a new and DNSSEC enabled MX-record. This comm
 
 Now PowerShell gives us a new MX record which we must configure. This is the new "DANE"-enabled MX-record
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 DnssecMxValue                         Result  ErrorData
 -------------                         ------  ---------
 justinverstijnen-nl.r-v1.mx.microsoft Success
@@ -164,7 +164,7 @@ After the test is completed you get the results and possible warnings and errors
 
 After we configured DNSSEC, we can enable SMTP DANE in the same Exchange Online Powershell window by using the following command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Enable-SmtpDaneInbound -DomainName "justinverstijnen.nl"
 {{< /card >}}
 

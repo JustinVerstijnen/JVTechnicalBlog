@@ -60,7 +60,7 @@ If having a larger Intune environment, it is recommended to create a Azure Virtu
 You can create a group with your desired name and this can be an assigned or dynamic group. An examples of dynamic group rules can be this:
 
 [![jv-media-5828-24cf8477db9d.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/azure-virtual-desktop-fslogix-and-native-kerberos-authentication-5828/jv-media-5828-24cf8477db9d.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/azure-virtual-desktop-fslogix-and-native-kerberos-authentication-5828/jv-media-5828-24cf8477db9d.png)
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 (device.displayName -startsWith "vm-jv") and (device.deviceModel -eq "Virtual Machine") and (device.managementType -eq "MDM")
 {{< /card >}}
 
@@ -399,7 +399,7 @@ On the "Connection Information" tab, select the "Microsoft Entra single sign-on"
 
 At this point, my advanced RSP Properties configuration is:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 drivestoredirect:s:;usbdevicestoredirect:s:;redirectclipboard:i:0;redirectprinters:i:0;audiomode:i:0;videoplaybackmode:i:1;devicestoredirect:s:*;redirectcomports:i:1;redirectsmartcards:i:1;enablecredsspsupport:i:1;redirectwebauthn:i:1;use multimon:i:1;enablerdsaadauth:i:1
 {{< /card >}}
 
@@ -489,7 +489,7 @@ If not getting any FSLogix error and no profile is created in the storage accoun
 
 It is also possible that you get an error that the network path cannot be found. This states that the kerberos connection is not working. You can use this command to check the configuration:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 dsregcmd /status
 {{< /card >}}
 
@@ -503,7 +503,7 @@ This overview shows that the Azure AD primary refresh token is active and that t
 
 And to check if the Kerberos tickets is given, you can run this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 klist get cifs/sajvazurevirtualdesktop.file.core.windows.net
 {{< /card >}}
 

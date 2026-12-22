@@ -45,7 +45,7 @@ After this change, reboot your session host(s) to update the FSLogix configurati
 
 When using Registery keys to administer your environment, you can create the following registery key that does the same as the Group Policy option:
 
-{{< card code=true header="**REG**" lang="reg" >}}
+{{< card code=true header="Plain text" lang="reg" >}}
 HKEY_LOCAL_MACHINE\SOFTWARE\FSLogix\Apps\RoamRecycleBin
 {{< /card >}}
 

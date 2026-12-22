@@ -147,7 +147,7 @@ Click here to expand the installation instructions
 
 To install and configure Active Directory on your server using PowerShell, use this code block:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-WindowsFeature AD-Domain-Services,DNS -IncludeManagementTools
 
 Import-Module ADDSDeployment
@@ -218,14 +218,14 @@ Click here to expand the installation instructions
 
 To install the role itself, execute this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-WindowsFeature DNS -IncludeManagementTools
 {{< /card >}}
 [![jv-media-6342-b4b88a2580c0.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/WSMC-Module-1-2-Windows-Server-Roles-6342/jv-media-6342-b4b88a2580c0.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/WSMC-Module-1-2-Windows-Server-Roles-6342/jv-media-6342-b4b88a2580c0.png)
 
 Now we have to configure the role by configuring a primary domain:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $ZoneName = "internal.justinverstijnen.nl"
 Add-DnsServerPrimaryZone -Name $ZoneName -ZoneFile "$ZoneName.dns" -DynamicUpdate Secure
 {{< /card >}}
@@ -296,7 +296,7 @@ Click here to expand the installation instructions
 
 To install the IIS role using PowerShell, this can be done with one command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-WindowsFeature -Name Web-Server -IncludeManagementTools
 {{< /card >}}
 

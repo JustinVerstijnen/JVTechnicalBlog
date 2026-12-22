@@ -120,7 +120,7 @@ Github automatically will put you in the subfolders while typing.
 
 There paste the whole content of this code block:
 
-{{< card code=true header="**YAML**" lang="yaml" >}}
+{{< card code=true header="YAML" lang="yaml" >}}
 name: Mirror repo A into subdirectory of repo B
 
 on:

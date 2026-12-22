@@ -125,7 +125,7 @@ Once the session host is available, connect to it using your test account. We wi
 
 Open PowerShell or Command Prompt on the session host and run:
 
-{{< card code=true header="**CMD**" lang="powershell" >}}
+{{< card code=true header="cmd" lang="powershell" >}}
 powercfg /a
 {{< /card >}}
 
@@ -137,7 +137,7 @@ Now check the Windows page file configuration. The page file should be on the C:
 
 You can inspect the current page file configuration with:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-CimInstance -ClassName Win32_PageFileUsage |
     Select-Object Name, AllocatedBaseSize, CurrentUsage
 {{< /card >}}
@@ -180,7 +180,7 @@ If you prefer using PowerShell, below is a **complete script** with a selectable
 This script performs an actual power operation. Only run it on a dedicated test VM after disconnecting your test session. It does not check AVD session activity or save application data on your behalf.
 {{% /alert %}}
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 #Requires -Modules Az.Accounts, Az.Compute
 
 $ErrorActionPreference = 'Stop'
