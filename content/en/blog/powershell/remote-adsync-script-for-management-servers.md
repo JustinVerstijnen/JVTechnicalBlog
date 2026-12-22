@@ -38,7 +38,7 @@ Open the script and change the `$adconnectserver` variable to the FQDN of your o
 
 For example:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $adconnectserver = "YourEntraConnectServer.yourdomain.local"
 {{< /card >}}
 
@@ -50,13 +50,13 @@ After that you can run the script from the management server which is joined to 
 
 Open PowerShell on your management server and run the script. You possibly need to bypass the PowerShell execution policy once:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Scope Process -Force
 {{< /card >}}
 
 Then you can run the script without any errors for the duration of the PowerShell window:
 
-{{< card code=true header="**Bash**" lang="bash" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 .\JV-RemoteADSyncScript.ps1
 {{< /card >}}
 
