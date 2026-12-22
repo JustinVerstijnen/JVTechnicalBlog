@@ -37,13 +37,13 @@ Save my Export script to a .ps1 file and place that into the newly created folde
 
 If you haven't changed your Powershell script execution policy yet, do a shift + right click on a empty space in the folder, and run the command:
 
-{{< card code=true header="PowerShell*" lang="powershell" >}}  
+{{< card code=true header="PowerShell" lang="powershell" >}}  
 Set-ExecutionPolicy Unrestricted -Scope Process  
 {{< /card >}}
 
 After that you can run the script by typing .\\\*tab button\*
 
-{{< card code=true header="PowerShell*" lang="powershell" >}}  
+{{< card code=true header="PowerShell" lang="powershell" >}}  
 .\ExportGroupPolicies.ps1  
 {{< /card >}}
 
