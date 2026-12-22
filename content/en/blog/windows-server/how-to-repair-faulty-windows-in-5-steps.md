@@ -12,7 +12,7 @@ hidden: false
 
 Windows and Windows Server installations can in some rare cases become unstable after failed updates, corrupted system files, missed backups disk issues or unexpected shutdowns. In my experience, Windows Client systems are less stable than Windows Server systems, as client systems are more used by end-users who not always fully shutdown their PC's
 
-In this guide I will show 5 repair steps I often use to get Windows systems working again before going for a full reinstall. However, always think of yourself at this point if you want to repair and take the risk of future (new) problems, or if a reinstallation may take 1 or 2 hours it may be better to directly re-install Windows.
+In this guide I will show 5 repair steps I often use to get Windows systems working again before going for a full reinstall. However, always think of yourself at this point if you want to repair and take the risk of future (new) problems, or if a reinstallation may take 1 or 2 hours it may be better to directly re-install Windows. The steps are ordered in the most effective way possible.
 
 {{% alert title="Info" color="info" %}}
 All commands mentioned in this guide should be run in an elevated PowerShell or Command Prompt window.
@@ -36,7 +36,7 @@ We want to follow Microsoft's advice and start with the DISM Restore command. DI
 
 Open "Command Prompt" or "PowerShell" as Administrator and run this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 DISM /Online /Cleanup-Image /RestoreHealth
 {{< /card >}}
 
@@ -54,7 +54,7 @@ Now that the Windows image itself has been repaired, we can check the actual sys
 
 Open "Command Prompt" or "PowerShell" as Administrator (or re-use the previous window) and run:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 SFC /scannow
 {{< /card >}}
 
@@ -78,7 +78,7 @@ If Windows is still unstable, the storage itself could contain corruption or dam
 
 Open "Command Prompt" or "PowerShell" as Administrator and run:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 chkdsk C: /f
 {{< /card >}}
 
@@ -86,7 +86,7 @@ This command repairs file system errors on the C: drive. If the drive is current
 
 You can also run a more aggressive disk scan which additionally checks for bad sectors:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 chkdsk C: /f /r
 {{< /card >}}
 
@@ -106,7 +106,7 @@ First we need to stop the Windows Update related services which can be done with
 
 Open "PowerShell" as Administrator and run:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Stop-Service wuauserv
 Stop-Service bits
 Stop-Service cryptsvc
@@ -114,7 +114,7 @@ Stop-Service cryptsvc
 
 Now remove the SoftwareDistribution cache folder contents running this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Remove-Item -Path "C:\Windows\SoftwareDistribution\*" -Recurse -Force
 {{< /card >}}
 
@@ -124,7 +124,7 @@ This cleans the local Windows Update cache history and downloaded update files w
 
 After that, start the services again by running this commands:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Start-Service wuauserv
 Start-Service bits
 Start-Service cryptsvc
