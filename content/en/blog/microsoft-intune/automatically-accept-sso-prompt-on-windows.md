@@ -69,7 +69,7 @@ Give the script a good name and description:
 
 Then continue to the `Script settings` page. Create a .ps1 file on your desktop with the following content and save/upload this file:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 New-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\AAD" -Force | Out-Null; New-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\AAD" -Name "AutoAcceptSsoPermission" -Value 1 -PropertyType DWord -Force | Out-Null
 {{< /card >}}
 
@@ -130,7 +130,7 @@ Click `Apply` and `OK`. Then link the Group Policy Object to the Organizational 
 
 You can wait for the normal Group Policy refresh or manually force an update on a test device:
 
-{{< card code=true header="**cmd**" lang="cmd" >}}
+{{< card code=true header="cmd" lang="cmd" >}}
 gpupdate /force
 {{< /card >}}
 
@@ -152,13 +152,13 @@ I would mainly use this option for testing or troubleshooting. When deploying th
 
 Open PowerShell or Command Prompt with administrative permissions and run:
 
-{{< card code=true header="**cmd**" lang="cmd" >}}
+{{< card code=true header="cmd" lang="cmd" >}}
 reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Windows\AAD" /v "AutoAcceptSsoPermission" /t REG_DWORD /d 1 /f
 {{< /card >}}
 
 Or if you prefer to configure PowerShell:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 New-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\AAD" -Force | Out-Null; New-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\AAD" -Name "AutoAcceptSsoPermission" -Value 1 -PropertyType DWord -Force | Out-Null
 {{< /card >}}
 

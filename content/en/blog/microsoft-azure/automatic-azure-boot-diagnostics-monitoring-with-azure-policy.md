@@ -110,7 +110,7 @@ At the "Category" section we can assign the policy to a category. This changes n
 
 At the policy rule, we have to paste a custom rule in JSON format which I have here:
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 {
   "mode": "All",
   "parameters": {

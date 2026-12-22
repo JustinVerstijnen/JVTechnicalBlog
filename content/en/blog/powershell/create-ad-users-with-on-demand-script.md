@@ -83,7 +83,7 @@ Correct those if needed.
 
 Before we can run the script, we have to do a one-time bypass for the Powershell Execution Policy by typing the command in the blue window below:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-ExecutionPolicy Unrestricted -Scope Process
 {{< /card >}}
 

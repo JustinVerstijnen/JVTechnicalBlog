@@ -47,7 +47,7 @@ To merge an existing on-premises user and an existing cloud user into one unifie
 
 - Execute the following command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-ADUser -Identity *username*
 {{< /card >}}
 
@@ -55,7 +55,7 @@ Replace \*username\* by the username of the user you want to match.
 
 The output of the command above will be something like this:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 DistinguishedName : CN=administrator,OU=Users,DC=justinverstijnen,DC=nl
 Enabled           : True
 GivenName         : Administrator
@@ -70,19 +70,19 @@ UserPrincipalName : administrator@justinverstijnen.nl
 
 Copy the value of the ObjectGUID, in this case:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 c97a6c98-ded8-472c-bfb6-87ed37d324f5
 {{< /card >}}
 
 Because Active Directory uses GUID for a unique identifier of the user and Entra ID uses a Base64 value for a unique identifier, we need to convert the GUID string to a Base64 string. We can do this very easy with Powershell too:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 [Convert]::ToBase64String([guid]::New("c97a6c98-ded8-472c-bfb6-87ed37d324f5").ToByteArray())
 {{< /card >}}
 
 We get a value like this:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 mGx6ydjeLEe/toftN9Mk9Q==
 {{< /card >}}
 
@@ -96,7 +96,7 @@ To actually match the users, we need to login to Microsoft Graph in PowerShell, 
 
 Run the following command to login to Microsoft Entra ID with Microsoft Graph:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-MgGraph -Scopes "User.ReadWrite.All"
 {{< /card >}}
 
@@ -110,7 +110,7 @@ Login with your Microsoft Entra ID administrator account.
 
 After succesfully logging into Microsoft Graph, run the command to set a (new) Immutable ID for your cloud user:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Update-MgUser -UserId "administrator@justinverstijnen.nl" -OnPremisesImmutableId "mGx6ydjeLEe/toftN9Mk9Q=="
 {{< /card >}}
 
@@ -118,7 +118,7 @@ Now the user is hard matched. You need to run a Entra Connect synchronization to
 
 Log in to the server with AD Connect/Entra Connect sync installed and run the command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Start-ADSyncSyncCycle -PolicyType Delta
 {{< /card >}}
 

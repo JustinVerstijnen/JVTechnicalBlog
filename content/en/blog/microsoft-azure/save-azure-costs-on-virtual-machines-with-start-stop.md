@@ -164,7 +164,7 @@ Paste the Resource ID of the resource group and head back to the logic app code 
 
 Paste the copied Resource ID there and add a part of code just under the "RequestScopes" parameter if you want to exclude specific VMs:
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 "ExcludedVMLists": [],
 {{< /card >}}
 {{% alert color="info" %}}
@@ -173,7 +173,7 @@ In the "ExcludedVMLists" part you can paste the resource ID of virtual machines 
 
 Now my "Function-Try" code block looks like this (line 68 to line 91):
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
             "Function-Try": {
                 "actions": {
                     "Scheduled": {
@@ -224,7 +224,7 @@ After changing it to your needs save the logic app and go to the "Logic app code
 
 Again, go to Line 68 and change the resource group to the "Resource ID" of your own Resource Group. In my case, the code looks like this (line 68 to line 91):
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 "Function-Try": {
                 "actions": {
                     "Scheduled": {

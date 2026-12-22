@@ -21,13 +21,13 @@ If your on-premises AD environment is offline or unreachable then you cannot do 
 
 We first need to install the Microsoft Graph PowerShell module, if you don't already have it installed. Let's open up PowerShell on your computer and run the command below:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module Microsoft.Graph -Force
 {{< /card >}}
 
 If you already have [this module](https://www.powershellgallery.com/packages/Microsoft.Graph) installed, you can skip this step. Let's connect to Microsoft Graph PowerShell using the required scopes, which are the permissions you request:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-MgGraph -Scopes "Organization.ReadWrite.All"
 {{< /card >}}
 
@@ -37,7 +37,7 @@ If being asked to grant consent to the Microsoft Graph Command Line Tools, grant
 
 After this has been completed, check if you are logged in correctly by using this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-MgContext
 {{< /card >}}
 
@@ -53,7 +53,7 @@ We are now ready to perform the further steps. If this doesnt show a list simila
 
 Now we are logged in to Microsoft Graph, let's check the current status of the sync in Microsoft Entra ID:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-MgOrganization | Select-Object DisplayName, OnPremisesSyncEnabled
 {{< /card >}}
 
@@ -69,7 +69,7 @@ If this list shows a "Yes" or "Enabled" at the OnPremisesSyncEnabled coloumn, th
 
 Now we can disable the on-premises ADSync with this simple script below. Copy and run these commands to disable the synchronization.
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $OrganizationID = (Get-MgOrganization).Id
 $param = @{onPremisesSyncEnabled = $false}
 Update-MgOrganization -OrganizationId $OrganizationID -BodyParameter $param
@@ -79,7 +79,7 @@ This gives not any output as the execution was succesful. You can now check the 
 
 [![jv-media-8505-d8d3b30e0ebe.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/disable-active-directory-synchronization-in-microsoft-entra-id/jv-media-8505-d8d3b30e0ebe.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/disable-active-directory-synchronization-in-microsoft-entra-id/jv-media-8505-d8d3b30e0ebe.png)
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-MgOrganization | Select-Object DisplayName, OnPremisesSyncEnabled
 {{< /card >}}
 

@@ -71,26 +71,26 @@ Now is the page of Microsoft filled with every single Service Plan ID available 
 
 Log into Azure AD with Powershell:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-AzureAD
 {{< /card >}}
 
 We can find all licenses and referring Service Plan ID's which your environment is subscribed to by using the following command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-AzureADSubscribedSku | Select-Object -ExpandProperty ServicePlans
 {{< /card >}}
 
 You can also search all Service Plans referring to Windows 365 Cloud PC with the following commands:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $searchstring = "*CPC*"
 Get-AzureADSubscribedSku | Select-Object -ExpandProperty ServicePlans | Where-Object {$_.ServicePlanName -like $searchstring} | Select-Object ServicePlanId, ServicePlanName
 {{< /card >}}
 
 You will get a output like this with the Service Plan ID's you need.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 ServicePlanId                        ServicePlanName
 -------------                        ---------------
 3efff3fe-528a-4fc5-b1ba-845802cc764f CPC_2

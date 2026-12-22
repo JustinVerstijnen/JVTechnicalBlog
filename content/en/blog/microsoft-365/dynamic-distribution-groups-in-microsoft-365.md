@@ -57,13 +57,13 @@ My way to do it is to use the attribute field CustomAttribute1 and put "exclude\
 
 To configure the attribute filter, we login into Exchange Online Powershell:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-ExchangeOnline
 {{< /card >}}
 
 To configure the filter itself, we run the following script:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $employees = "Name of distributiongroup"
 Set-DynamicDistributionGroup -Identity $employees -RecipientFilter "(Recip
 ientTypeDetails -eq 'UserMailbox') -and (CustomAttribute1 -ne 'exclude_from_employees')"
@@ -87,7 +87,7 @@ When a mailbox had this attribute in field 1, it will be excluded from the dynam
 
 To check all recipients of the distribution group, you can run the following command when logged in into Exchange Online Powershell:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $employees = Get-DynamicDistributionGroup -Identity *EMAILADDRESS*
 Get-Recipient -RecipientPreviewFilter ($employees.RecipientFilter)
 {{< /card >}}
@@ -100,7 +100,7 @@ Just change the Email Address to your own created dynamic distribution group and
 
 To check which mailboxes does not receive email from the dynamic distribution group, you can run the following;
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-Mailbox | where {$_.CustomAttribute1 -eq "exclude_from_employees"}
 {{< /card >}}
 

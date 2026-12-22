@@ -59,7 +59,7 @@ Advance to the next tab and assign at least a Exchange Online P1 license and fin
 
 You can also create the mailbox with Exchange PowerShell with this simple script:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $catchalladdress = "catchall@domain.com"
 $displayName = "New User"
 $password = ConvertTo-SecureString -String "Password01" -AsPlainText -Force
@@ -114,7 +114,7 @@ Finish the wizard to create the group.
 
 You can also create this Dynamic Distribution Group with PowerShell by using this simple script;
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $distributiongroup = "Exclude from Catch All"
 $aliasdistributiongroup = "exclude-from-catchall"
 
@@ -165,7 +165,7 @@ As you can see, my rule is enabled.
 
 With this PowerShell script you can create the Mailflow rule with Powershell.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $catchalladdress = "catchall@domain.com"
 $distributiongroup = "Exclude from Catch All"
 $aliasdistributiongroup = "exclude-from-catchall"
@@ -199,7 +199,7 @@ Select the option "Internal Relay" and save the configuration.
 
 This simple Powershell script will set the relay option of the domain to internal.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $catchalldomain = "Your domainname"
 
 # Set the relay of Internal

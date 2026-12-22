@@ -21,7 +21,7 @@ With this small script/command based on wbadmin we can remove old backups while 
 
 The script itself consists of the following command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 wbadmin delete backup -keepVersions:30 -quiet
 {{< /card >}}
 

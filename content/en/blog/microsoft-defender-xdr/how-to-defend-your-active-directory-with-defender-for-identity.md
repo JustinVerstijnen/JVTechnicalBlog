@@ -225,13 +225,13 @@ After you set all the Audit Policies, we can close the Group Policy Management c
 
 After the restart, we want to check if the policies are active. We can check this with Powershell with one simple command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 auditpol.exe /get /category:*
 {{< /card >}}
 
 You then get the output of all the live audit policies that are active on the system:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 System audit policy
 Category/Subcategory                      Setting
 System

@@ -45,7 +45,7 @@ Some examples of PowerShell commands include:
 
 The `Get` verb is especially common because it is used to retrieve information. For example, the following command shows a list of running processes:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-Process
 {{< /card >}}
 
@@ -53,13 +53,13 @@ You do not need to remember every PowerShell command. PowerShell can help you di
 
 To list available commands, use:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-Command
 {{< /card >}}
 
 To get help for a specific command you don't remember the options or variables for, use:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-Help Get-Process
 {{< /card >}}
 
@@ -80,7 +80,7 @@ Windows PowerShell is the older Windows-only edition that is included with many 
 
 You can check which version you are currently using with by printing this variable:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $PSVersionTable
 {{< /card >}}
 
@@ -94,7 +94,7 @@ The best way to learn PowerShell is to try a few commands yourself. Open (Window
 
 The following command displays the name of the computer:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $env:COMPUTERNAME
 {{< /card >}}
 
@@ -102,13 +102,13 @@ $env:COMPUTERNAME
 
 Use `Get-Date` to display the current date and time:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-Date
 {{< /card >}}
 
 You can also pre-format the output:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 {{< /card >}}
 
@@ -116,7 +116,7 @@ Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 
 The following command displays the currently signed-in user:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $env:USERNAME
 {{< /card >}}
 
@@ -124,13 +124,13 @@ $env:USERNAME
 
 This command shows the available file system drives:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-PSDrive -PSProvider FileSystem
 {{< /card >}}
 
 The output includes the amount of used and free space.For a more readable overview in gigabytes, you can use:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-PSDrive -PSProvider FileSystem |
     Select-Object Name,
         @{Name="UsedGB"; Expression={[math]::Round($_.Used / 1GB, 2)}},
@@ -141,13 +141,13 @@ Get-PSDrive -PSProvider FileSystem |
 
 To view running processes:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-Process
 {{< /card >}}
 
 You can for example sort the processes by memory usage:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-Process |
     Sort-Object WorkingSet -Descending |
     Select-Object -First 10 Name, Id, WorkingSet
@@ -157,19 +157,19 @@ Get-Process |
 
 You can use PowerShell to test whether a remote system is reachable:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Test-NetConnection justinverstijnen.nl
 {{< /card >}}
 
 To test a specific TCP port:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Test-NetConnection justinverstijnen.nl -Port 443
 {{< /card >}}
 
 This can be useful when troubleshooting network or application connectivity. The `Test-NetConnection` command also has a more simpeler alias which does the same but saves you some typing:
 
-{{< card code=true header="**Bash**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 tnc justinverstijnen.nl -Port 443
 {{< /card >}}
 
@@ -183,7 +183,7 @@ One of the most important PowerShell concepts is the pipeline. The pipeline uses
 
 For example:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-Process | Sort-Object CPU -Descending
 {{< /card >}}
 
@@ -195,7 +195,7 @@ This command:
 
 You can continue adding commands to the pipeline. For example, this displays the five processes with the highest CPU value:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-Process |
     Sort-Object CPU -Descending |
     Select-Object -First 5
@@ -209,7 +209,7 @@ A variable stores a value so that you can use it again later. PowerShell variabl
 
 For example:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $ComputerName = $env:COMPUTERNAME
 
 Write-Output "This computer is called $ComputerName"
@@ -233,7 +233,7 @@ You can use PowerShell interactively by entering commands one at a time. This is
 
 For example, the following script creates a small system summary:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $ComputerName = $env:COMPUTERNAME
 $UserName = $env:USERNAME
 $CurrentTime = Get-Date
@@ -251,7 +251,7 @@ A script can start very small. Over time, you can add variables, conditions, loo
 
 PowerShell can make decisions by using an `if` statement. The following example checks the free space on the `C:` drive:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $Drive = Get-PSDrive -Name C
 $FreeSpaceGB = [math]::Round($Drive.Free / 1GB, 2)
 
@@ -286,13 +286,13 @@ For beginners, Visual Studio Code is a popular option because it provides syntax
 
 Start with small commands and inspect the output before building larger scripts. Scripts doesn't have to be that complex at first. Use `Get-Help` when you want to learn how a command works:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-Help Get-Process -Examples
 {{< /card >}}
 
 Use `Get-Member` to discover which properties and methods an object contains:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-Process | Get-Member
 {{< /card >}}
 

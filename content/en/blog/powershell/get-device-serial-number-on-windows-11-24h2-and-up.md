@@ -16,7 +16,7 @@ description: >
 To get your device's serial number, use the following command in Windows PowerShell:
 
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-WmiObject win32_bios | select SerialNumber
 {{< /card >}}
 

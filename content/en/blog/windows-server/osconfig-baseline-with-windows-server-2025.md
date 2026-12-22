@@ -54,7 +54,7 @@ To start using OSConfig on Windows Server 2025, let's log in to our server and i
 
 Run this command to install the module:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module -Name Microsoft.OSConfig -Scope AllUsers -Force
 {{< /card >}}
 
@@ -68,19 +68,19 @@ Now that the module is active, we can start configuring the server(s) by using t
 
 To enable OSConfig on a standalone server (no domain), use this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-OSConfigDesiredConfiguration -Scenario SecurityBaseline/WindowsServer/2025/WorkgroupMember -Default
 {{< /card >}}
 
 To enable OSConfig on a domain controller server, use this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-OSConfigDesiredConfiguration -Scenario SecurityBaseline/WindowsServer/2025/DomainController -Default
 {{< /card >}}
 
 And to enable OSConfig on a member server, use this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-OSConfigDesiredConfiguration -Scenario SecurityBaseline/WindowsServer/2025/MemberServer -Default
 {{< /card >}}
 
@@ -108,7 +108,7 @@ Now we can also set exclusions on top of the complete baseline. Let's say we don
 
 We could run the following command to apply an exclusion to the baseline and set it to 10 characters:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-OSConfigDesiredConfiguration -Scenario SecurityBaseline/WindowsServer/2025/WorkgroupMember -Setting DeviceLockMinimumPasswordLength -Value 10
 {{< /card >}}
 

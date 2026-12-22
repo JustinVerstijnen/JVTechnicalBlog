@@ -25,13 +25,13 @@ In this guide we will add an alias for the .com domain to every user based on th
 
 To configure a alias for every user, we need to login into Exchange Online Powershell. If you didn't use this in the past or this module is not installed yet, run the following command to perform the installation of the module:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module ExchangeOnlineManagement -Scope CurrentUser
 {{< /card >}}
 
 After the installation has been succeeded, we can use this command to connect to our Microsoft 365 tenant using the Exchange Online PowerShell module:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-ExchangeOnline
 {{< /card >}}
 
@@ -47,7 +47,7 @@ I just checked if I can fetch users to check authentication was completed.
 
 After succesfully logged in into Exchange Online PowerShell, run the following line:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $users=Get-Mailbox | Where-Object{$_.PrimarySMTPAddress -match "justinverstijnen.nl"}
 {{< /card >}}
 
@@ -59,7 +59,7 @@ This reports 3 mailboxes, my info@justinverstijnen.nl mailbox and 2 shared mailb
 
 Now we want to add "justinverstijnen.com" to those accounts as they need to receive email on both domains. Run the following simple script to perform this action:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 foreach ($user in $users) {
     $newAlias = "smtp:$($user.Alias)@justinverstijnen.com"
 
@@ -81,7 +81,7 @@ If this doesn't show any error, the action is completed successfully.
 
 To check if everything is configured correctly, run the following command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $users | ft PrimarySmtpAddress, EmailAddresses
 {{< /card >}}
 

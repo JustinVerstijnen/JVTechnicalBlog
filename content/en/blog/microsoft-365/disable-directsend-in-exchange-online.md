@@ -44,7 +44,7 @@ Let's get into the part of disabling DirectSend for Exchange Online. First, ensu
 
 Let's connect to your Microsoft 365 environment using the command below:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-ExchangeOnline
 {{< /card >}}
 
@@ -52,7 +52,7 @@ Login to your account with Global Administrator permissions.
 
 Then execute this command to disable DirectSend tenant-wide:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-OrganizationConfig -RejectDirectSend $true
 {{< /card >}}
 {{% alert color="info" %}}
@@ -61,7 +61,7 @@ To re-enable DirectSend, just change the $true boolean to $false.
 
 If you want to check the status before or after the set command, you can use this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-OrganizationConfig | Select -Expand RejectDirectSend
 {{< /card >}}
 

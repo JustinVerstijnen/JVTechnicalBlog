@@ -20,7 +20,7 @@ Let's say, we have a Microsoft 365 tenant with 3 domains;
 
 When you already have a mailbox called "info@domain1.com" you are unable to create a "info@domain2.com" in the portal. The cause of this problem is that every mailbox has a underlying "alias" and that this alias is the same when created in the portal. I have tried this in the Microsoft 365 admin center, Exchange Online admin center and Powershell. I get the following error:
 
-{{< card code=true header="**MARKDOWN**" lang="markdown" >}}
+{{< card code=true header="Plain text" lang="markdown" >}}
 Write-ErrorMessage: ExB10BE9|Microsoft.Exchange.Management.Tasks.WLCDManagedMemberExistsException|The proxy address "SMTP:info@domain1.com" is already being used by the proxy addresses or LegacyExchangeDN. Please choose another proxy address.
 {{< /card >}}
 
@@ -44,13 +44,13 @@ For my tutorial, i stick to the example given above, where i described 3 domains
 
 First, ensure that you have installed the Exchange Online Powershell module by running the following command in an elevated Windows Powershell window:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module ExchangeOnlineManagement
 {{< /card >}}
 
 After around 30 seconds, you are ready to login into Exchange Online by using th efollowing command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-ExchangeOnline
 {{< /card >}}
 
@@ -58,7 +58,7 @@ Log in into your account which has sufficient permissions to manage mailboxes.
 
 After logging in, you have to run the following command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 New-Mailbox -Shared -Name "NAME" -DisplayName "DISPLAYNAME" -PrimarySMTPAddress "info@domain.com" -Alias "info_domainname"
 {{< /card >}}
 

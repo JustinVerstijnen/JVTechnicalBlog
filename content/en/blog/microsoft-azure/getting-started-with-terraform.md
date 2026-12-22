@@ -77,7 +77,7 @@ Now Terraform is installed on the computer, but Windows still needs to know wher
 
 To make this work from every PowerShell window, I add the Terraform folder to the Windows user Path. If you have a other location, change the location.
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $terraformlocation = "C:\Tools\Terraform"
 $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
 
@@ -92,13 +92,13 @@ This action sets the variable in the Windows known variables. This is similar to
 
 After changing the *Path*, close all open PowerShell and Visual Studio Code windows. Then open a new PowerShell window and check if Terraform is working:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 terraform -version
 {{< /card >}}
 
 If Terraform is installed correctly, the Terraform version will be shown in the terminal.
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 PS C:\Users\InfoJustinVerstijnen> terraform -version
 Terraform v1.15.2
 on windows_amd64
@@ -114,7 +114,7 @@ We can now install the Azure CLI shell if not already installed, as Terraform ne
 
 Open PowerShell as Administrator and run the command below:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 winget install --exact --id Microsoft.AzureCLI
 {{< /card >}}
 
@@ -126,13 +126,13 @@ After the installation is completed, close all open PowerShell and Visual Studio
 
 Then open a new PowerShell window and check if Azure CLI is working:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 az version
 {{< /card >}}
 
 If Azure CLI is installed correctly, the Azure CLI version information will be shown in the terminal.
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 PS C:\Users\InfoJustinVerstijnen> az version
 {
   "azure-cli": "2.86.0",
@@ -206,7 +206,7 @@ Now we are finally ready to deploy our Terraform project to Azure. We will login
 
 Let's sign in to Azure CLI using this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 az login
 {{< /card >}}
 
@@ -222,7 +222,7 @@ Now navigate to the folder of your Terraform project in Visual Studio Code termi
 
 Then we can perform these commands:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 terraform init
 {{< /card >}}
 
@@ -230,7 +230,7 @@ terraform init
 
 Now Terraform is initialized, creating some temporary files. Then validate the configuration:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 terraform validate
 {{< /card >}}
 
@@ -238,7 +238,7 @@ terraform validate
 
 After validation with zero errors, create a plan. This command (Terraform plan) creates a file that shows what will be added to the Azure Environment.
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 terraform plan -out main.tfplan
 {{< /card >}}
 
@@ -246,7 +246,7 @@ terraform plan -out main.tfplan
 
 Finally, apply the plan:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 terraform apply main.tfplan
 {{< /card >}}
 
@@ -266,7 +266,7 @@ After around 5 minutes, Terraform will inform us that the deployment is finished
 
 If you need to remove all the resources Terraform created, you can run:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 terraform destroy -auto-approve
 {{< /card >}}
 
@@ -301,7 +301,7 @@ Pretty cool and much faster and more according to plan than deploying everything
 
 If you change something in the Terraform setup (for example in `terraform.tfvars`), you can update Azure again by running these commands:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 terraform plan -out main.tfplan
 terraform apply main.tfplan
 {{< /card >}}
@@ -310,7 +310,7 @@ Terraform will compare what it wants (new plan) with what already exists, and th
 
 If you want to remove everything completely, use the terraform destroy command first.
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 terraform destroy -auto-approve
 {{< /card >}}
 

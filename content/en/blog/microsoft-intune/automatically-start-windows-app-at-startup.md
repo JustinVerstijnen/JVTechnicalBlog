@@ -32,7 +32,7 @@ Then download my script here that does the magic for you:
 
 Or create a new file in Windows and paste the contents below into a file save it to a .ps1 file.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $TaskName = "JV-StartWindowsApp"
 
 $Action = New-ScheduledTaskAction `

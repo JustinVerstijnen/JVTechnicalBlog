@@ -52,7 +52,7 @@ As you can see, this shows crystal clear what users and assigned roles this envi
 
 If your environment doesn't have any licenses for Privileged Identity Management (PIM), we can still use the script, but an error will be printed in the processing of the script:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 ⚠️  Eligible (PIM) role assignments could not be retrieved.
 Microsoft Entra ID P2 or Governance license is required. Script will continue to fetch the rest...
 {{< /card >}}

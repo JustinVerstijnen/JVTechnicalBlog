@@ -19,7 +19,7 @@ You can download the ISO file for Windows Server 2025 Evaluation here: [https://
 
 After finishing up the configuration of your server, we need to run a command to upgrade the edition of Windows Server. Open a command prompt window, and run the following command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 DISM /online /Set-Edition:ServerStandard /ProductKey:XXXXX-XXXXX-XXXXX-XXXXX-XXXXX /AcceptEula
 {{< /card >}}
 

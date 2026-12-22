@@ -36,25 +36,25 @@ We can also disable this “Unlock Teams Premium” button with PowerShell and t
 
 To install the MSCommerce PowerShell module, run:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module -Name MSCommerce -Force
 {{< /card >}}
 
 After the installation has been completed, run this command to connect to your Microsoft 365 tenant:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-MSCommerce
 {{< /card >}}
 
 After connecting to your tenant and finishing the authentication, run this block to set Teams Premium to Disabled:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-MSCommerceProductPolicies -PolicyId AllowSelfServicePurchase | Where-Object { $_.ProductName -like "*Teams Premium*" } | ForEach-Object { Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId $_.ProductId -Enabled $false }
 {{< /card >}}
 
 Then you can check the current status again with PowerShell or in the Microsoft 365 Admin Center:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-MSCommerceProductPolicies -PolicyId AllowSelfServicePurchase | Where-Object { $_.ProductName -like "*Teams Premium*" }
 {{< /card >}}
 

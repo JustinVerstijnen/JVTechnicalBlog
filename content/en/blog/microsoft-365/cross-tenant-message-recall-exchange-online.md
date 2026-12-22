@@ -32,7 +32,7 @@ However, the feature is and will still be disabled by default but when the updat
 
 We can connect to Exchange Online with Powershell using this command:
 
-{{< card code=true header="**Bash**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 Connect-ExchangeOnline
 {{< /card >}}
 
@@ -50,13 +50,13 @@ Enabling cross-tenant recall and configuring allow list tenants changes how Mess
 
 After connecting to Exchange Online PowerShell, we can execute this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-CrossTenantRecallConfiguration -CrossTenantRecallEnabled $true
 {{< /card >}}
 
 To disable the feature, run the command with the boolean at the end set to "false":
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-CrossTenantRecallConfiguration -CrossTenantRecallEnabled $false
 {{< /card >}}
 
@@ -72,7 +72,7 @@ To allow other Microsoft 365 tenants to request recall for messages delivered to
 
 To find the tenant ID of a tenant which sends email to your tenant (external) which can be done in multiple ways, but the most easiest is to visit [https://entra.microsoft.com/](https://entra.microsoft.com/). There you have the Tenant ID with a copy button next to it. Paste this tenant id in this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-CrossTenantRecallConfiguration -AllowedSenderTenantIds @{Add="d136fa27-8883-4bf0-a9d2-c126cc7e3990"}
 {{< /card >}}
 

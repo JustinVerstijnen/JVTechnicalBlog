@@ -68,19 +68,19 @@ This recommendation states that users are unable to use other storage providers 
 
 This recommendation requires us to fire up Exchange Online PowerShell. You can install this module if you don't already have it: <https://www.powershellgallery.com/packages/ExchangeOnlineManagement/3.2.0>
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-ExchangeOnline
 {{< /card >}}
 
 Then execute this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-OwaMailboxPolicy -Identity OwaMailboxPolicy-Default -AdditionalStorageProvidersAvailable $false
 {{< /card >}}
 
 This will if runned correctly give no feedback. You can then check if this worked like we wanted:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-OwaMailboxPolicy | Format-Table Name, AdditionalStorageProvidersAvailable
 {{< /card >}}
 
@@ -100,13 +100,13 @@ MailTips are information boxes in Outlook that warn users about possible actions
 
 This recommendation requires us to fire up Exchange Online PowerShell. You can install this module if you don't already have it: <https://www.powershellgallery.com/packages/ExchangeOnlineManagement/3.2.0>
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-ExchangeOnline
 {{< /card >}}
 
 Then execute this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-OrganizationConfig -MailTipsAllTipsEnabled $true -MailTipsExternalRecipientsTipsEnabled $true -MailTipsGroupMetricsEnabled $true -MailTipsLargeAudienceThreshold '100'
 {{< /card >}}
 
@@ -124,19 +124,19 @@ Mailbox auditing ensures every action within a mailbox is audited. This is very 
 
 This recommendation requires us to fire up Exchange Online PowerShell. You can install this module if you don't already have it: <https://www.powershellgallery.com/packages/ExchangeOnlineManagement/3.2.0>
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-ExchangeOnline
 {{< /card >}}
 
 Then execute this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-OrganizationConfig -AuditDisabled $false
 {{< /card >}}
 
 Then enable Auditing for every current shared mailbox:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-Mailbox -Filter * | Set-Mailbox -AuditEnabled $true
 {{< /card >}}
 [![jv-media-5349-fac29f9dd5a9.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/microsoft-secure-score-apps-5349/jv-media-5349-fac29f9dd5a9.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/microsoft-secure-score-apps-5349/jv-media-5349-fac29f9dd5a9.png)
@@ -181,19 +181,19 @@ It is true that before a support engineer can access your data, you must approve
 
 This recommendation requires us to fire up Exchange Online PowerShell. You can install this module if you don't already have it: <https://www.powershellgallery.com/packages/ExchangeOnlineManagement/3.2.0>
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-ExchangeOnline
 {{< /card >}}
 
 Then execute this command to enable it:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-OrganizationConfig -CustomerLockboxEnabled $true
 {{< /card >}}
 
 Or execute this command to disable it:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-OrganizationConfig -CustomerLockboxEnabled $false
 {{< /card >}}
 
@@ -213,19 +213,19 @@ This option disables that uninvited people can join your teams meeting. Only inv
 
 This recommendation requires us to fire up Microsoft Teams PowerShell. You can install this module if you don't already have it: <https://www.powershellgallery.com/packages/MicrosoftTeams/7.3.0>
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-MicrosoftTeams
 {{< /card >}}
 
 To see the status of this setting, run the following command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-CsTeamsMeetingPolicy -Identity Global | Format-List AutoAdmittedUsers
 {{< /card >}}
 
 Then execute this command to set the option to match the recommendation:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-CsTeamsMeetingPolicy -Identity Global -AutoAdmittedUsers InvitedUsers
 {{< /card >}}
 [![jv-media-5349-5f56c3242674.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/microsoft-secure-score-apps-5349/jv-media-5349-5f56c3242674.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/microsoft-secure-score-apps-5349/jv-media-5349-5f56c3242674.png)
@@ -242,19 +242,19 @@ This recommendation says that only the organizer of the meeting may present/shar
 
 This recommendation requires us to fire up Microsoft Teams PowerShell. You can install this module if you don't already have it: <https://www.powershellgallery.com/packages/MicrosoftTeams/7.3.0>
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-MicrosoftTeams
 {{< /card >}}
 
 To see the status of this setting, run the following command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-CsTeamsMeetingPolicy | Format-Table Identity, DesignatedPresenterRoleMode
 {{< /card >}}
 
 To actually restrict other users from presenting in your Teams meetings, run this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-CsTeamsMeetingPolicy -Identity Global -DesignatedPresenterRoleMode "OrganizerOnlyUserOverride"
 {{< /card >}}
 
@@ -268,19 +268,19 @@ This recommendation restricts other users than invited users from joining your m
 
 This recommendation requires us to fire up Microsoft Teams PowerShell. You can install this module if you don't already have it: <https://www.powershellgallery.com/packages/MicrosoftTeams/7.3.0>
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-MicrosoftTeams
 {{< /card >}}
 
 To see the status of this setting, run the following command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-CsTeamsMeetingPolicy -Identity Global | Select-Object AllowAnonymousUsersToJoinMeeting
 {{< /card >}}
 
 Then execute this command to set the option to match the recommendation:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-CsTeamsMeetingPolicy -Identity Global -AllowAnonymousUsersToJoinMeeting $False
 {{< /card >}}
 [![jv-media-5349-12c17d365bed.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/microsoft-secure-score-apps-5349/jv-media-5349-12c17d365bed.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/microsoft-secure-score-apps-5349/jv-media-5349-12c17d365bed.png)

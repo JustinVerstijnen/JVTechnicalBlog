@@ -67,7 +67,7 @@ When you have a virtual machine ready and you have determined your upgrade path,
 
 To create this media, first login into Azure Powershell by using the following command;
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-AzAccount
 {{< /card >}}
 
@@ -79,7 +79,7 @@ Select a subscription if needed:
 
 Then after logging in succesfully, we need to execute a script to create a upgrade disk. This can be done through this script:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 # -------- PARAMETERS --------
 $resourceGroup = "rg-jv-upgrade2025"
 $location = "WestEurope"

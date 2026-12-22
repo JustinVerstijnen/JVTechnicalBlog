@@ -42,13 +42,13 @@ Click on your license to be disabled, and click on "Do not allow". Then save the
 
 There is a PowerShell module available that contains multiple options for billing and commerce options. This is [the MSCommerce module](https://www.powershellgallery.com/packages/MSCommerce/2.3), and can be installed using ths command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module -Name MSCommerce
 {{< /card >}}
 
 After this module is installed, run this commando to login into your environment:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-MSCommerce
 {{< /card >}}
 
@@ -56,7 +56,7 @@ Then login to your environment, complete the MFA challenge and you should be log
 
 Run this command to get all the trial license options:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-MSCommerceProductPolicies -PolicyId AllowSelfServicePurchase
 {{< /card >}}
 
@@ -64,7 +64,7 @@ This will return the list of all possible trial licenses, just like you got in t
 
 To disable all trial licenses at once, run this:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-MSCommerceProductPolicies -PolicyId AllowSelfServicePurchase |
     ForEach-Object {
         Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase `

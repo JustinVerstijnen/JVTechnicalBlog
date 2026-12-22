@@ -92,14 +92,14 @@ On Windows 11, you already have Azure CLI ready to use on your device. You only 
 
 To use Azure PowerShell, you need to open PowerShell on your endpoint and install the needed modules:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module -Name Az.Accounts -Scope CurrentUser -AllowClobber -Force
 {{< /card >}}
 [![jv-media-6825-9822baafab3d.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/useful-azure-links-tools-6825/jv-media-6825-9822baafab3d.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/useful-azure-links-tools-6825/jv-media-6825-9822baafab3d.png)
 
 Then connect to your tenant using this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-AzAccount
 {{< /card >}}
 

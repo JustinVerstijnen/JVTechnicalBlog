@@ -82,7 +82,7 @@ You can also change the value on Line 4 to change the temporary directory needed
 
 Before we can actually run the script, great chance that the machine has an PowerShell execution policy active which it has by default. Run this command to bypass this for the duration of this window:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-ExecutionPolicy Unrestricted -Scope Process -Force
 {{< /card >}}
 

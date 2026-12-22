@@ -31,7 +31,7 @@ In this guide, we will use Microsoft Graph PowerShell to check the current synch
 
 We first need to install the Microsoft Graph PowerShell modules, if you don't already have them installed. Let's open up PowerShell on your computer and run the commands below:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module Microsoft.Graph -Force
 Install-Module Microsoft.Graph.Beta -Force
 {{< /card >}}
@@ -42,7 +42,7 @@ If you already have these modules installed, you can skip the step above.
 
 Let's connect to Microsoft Graph PowerShell using these required scopes, least privileges to read users and change the Source of Authority:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-MgGraph -Scopes "User.Read.All","User-OnPremisesSyncBehavior.ReadWrite.All"
 {{< /card >}}
 
@@ -50,7 +50,7 @@ If being asked to grant consent to the Microsoft Graph Command Line Tools, grant
 
 After this has been completed, check if you are logged in correctly by using this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-MgContext
 {{< /card >}}
 
@@ -62,7 +62,7 @@ This should result in a list of details of your account, tenant and the granted 
 
 Before transferring the Source of Authority, make sure all current Active Directory changes for the user have been synchronized to Microsoft Entra ID. On your Microsoft Entra Connect Sync server, run:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Start-ADSyncSyncCycle -PolicyType Delta
 {{< /card >}}
 
@@ -70,7 +70,7 @@ Wait for the synchronization cycle to complete before continuing. This should ta
 
 Then can now select the user we want to convert. Run the line below on your own computer or management server and change the UserPrincipalName below to the user you want to make cloud-managed/cloud-only:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $UserPrincipalName = "testuser@justinverstijnen.nl"
 {{< /card >}}
 
@@ -84,7 +84,7 @@ This will create a variable which we can use in the further commands we are need
 
 Now we have selected the correct user, let's check the current Source of Authority using Microsoft Graph PowerShell:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-MgBetaUserOnPremiseSyncBehavior `
     -UserId $User.Id |
     Select-Object Id, IsCloudManaged
@@ -102,7 +102,7 @@ This means the local Active Directory is still the Source of Authority for this 
 
 Now we can transfer the Source of Authority for this specific user to Microsoft Entra ID, making it cloud only. Run the following command to perform this action:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Update-MgBetaUserOnPremiseSyncBehavior `
     -UserId $User.Id `
     -IsCloudManaged:$true
@@ -124,7 +124,7 @@ After performing the change, we want to make sure the Source of Authority was su
 
 Run the following command again:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-MgBetaUserOnPremiseSyncBehavior `
     -UserId $User.Id |
     Select-Object Id, IsCloudManaged
@@ -146,7 +146,7 @@ Microsoft Graph cannot manage your local Active Directory, so this part needs to
 
 For example on how to perform it with PowerShell:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Remove-ADUser `
     -Identity "username" `
     -Confirm:$true
@@ -154,7 +154,7 @@ Remove-ADUser `
 
 After removing the user, you can start another synchronization cycle on your Microsoft Entra Connect server:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Start-ADSyncSyncCycle -PolicyType Delta
 {{< /card >}}
 

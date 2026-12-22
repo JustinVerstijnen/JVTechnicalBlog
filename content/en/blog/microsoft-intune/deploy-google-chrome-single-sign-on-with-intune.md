@@ -61,7 +61,7 @@ We have to paste the Extension IDs here. You can find this in the Chrome Web Sto
 
 So we paste this value in the field, but you can add any extension, like ad blockers, password managers or others.
 
-{{< card code=true header="**YAML**" lang="yaml" >}}
+{{< card code=true header="YAML" lang="yaml" >}}
 ppnbnpeolgkicgegkbkbjmhlideopiji
 {{< /card >}}
 [![jv-media-5787-63cb74237658.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/deploy-google-chrome-single-sign-on-with-intune-5787/jv-media-5787-63cb74237658.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/deploy-google-chrome-single-sign-on-with-intune-5787/jv-media-5787-63cb74237658.png)

@@ -26,7 +26,7 @@ On this page I will show how I've uploaded scripts from Github to the PowerShell
 
 In short, the PowerShell Gallery is a public repository which contains PowerShell scripts and modules which all PowerShell users can download and install. All of this using some simple commands:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module ExchangeOnlineManagement
 {{< /card >}}
 
@@ -80,7 +80,7 @@ Because we upload our script to a public repository, we must define some metadat
 
 In Github, change your script and add this part to the top of the .ps1 file
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 &lt;#PSScriptInfo
 
 .VERSION 1.0.0
@@ -99,7 +99,7 @@ In Github, change your script and add this part to the top of the .ps1 file
 
 Change the information, and generate a new GUID with your own Powershell window:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 New-Guid
 {{< /card >}}
 
@@ -153,7 +153,7 @@ In your Github repository, go to "Settings", then "Secrets and variables" and th
 
 In the "Name" field, paste this:
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 PSGALLERY_API_KEY
 {{< /card >}}
 
@@ -181,13 +181,13 @@ Click on "Add file" and then the option "Create new file":
 
 In the top-left corner, type or paste in:
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 .github/workflows/publish.yml
 {{< /card >}}
 
 Then paste in this code below, which is a completely prepared action for exactly this use-case:
 
-{{< card code=true header="**YAML**" lang="yaml" >}}
+{{< card code=true header="YAML" lang="yaml" >}}
 name: Publish PowerShell Script to PowerShell Gallery
 
 on:
@@ -285,7 +285,7 @@ Do not execute my example script, unless you know what you are doing.
 
 Open PowerShell on your testing environment and execute this command with your script name to install your newly uploaded script.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Script -Name JV-ServersInitialInstall
 {{< /card >}}
 
@@ -297,7 +297,7 @@ In order to actually run the script, you need to answer all with Yes/All.
 
 After the script is installed, we can run it with your script name:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 JV-ServersInitialInstall
 {{< /card >}}
 [![jv-media-5232-928af176f859.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/how-to-upload-powershell-script-to-gallery-with-github-actions-5232/jv-media-5232-928af176f859.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/how-to-upload-powershell-script-to-gallery-with-github-actions-5232/jv-media-5232-928af176f859.png)

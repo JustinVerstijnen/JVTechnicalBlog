@@ -43,7 +43,7 @@ Now we are ready to use Microsoft Defender on our client device and execute some
 
 To start out, go to the client device or use remote PowerShell and start by executing this command to check if everything is ready:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-MpComputerStatus
 {{< /card >}}
 
@@ -94,7 +94,7 @@ Assuming you followed the previous steps to test the Defender module in PowerShe
 
 To get an overview of the 20 recent logs of Defender, execute this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-WinEvent -LogName "Microsoft-Windows-Windows Defender/Operational" | Select -First 20
 {{< /card >}}
 
@@ -110,7 +110,7 @@ We can further filter the logs used above to only see scanning events. We can ch
 
 To filter only on Microsoft Defender scanning events, execute this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-WinEvent -LogName "Microsoft-Windows-Windows Defender/Operational" |
 Where-Object { $_.Id -in 1000,1001,1002 } |
 Select TimeCreated, Id, Message -First 20
@@ -134,7 +134,7 @@ As you can see, this perfectly correspond to what we see in the GUI of Defender.
 
 To simply check when the last full and quick Defender scans ran, execute this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-MpComputerStatus | Select FullScanStartTime, QuickScanStartTime
 {{< /card >}}
 
@@ -148,7 +148,7 @@ You can use this to get a simple overview of the latest scans executed. This can
 
 Keep Defender up-to-date by downloading the latest virus and malware definitions:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Update-MpSignature
 {{< /card >}}
 
@@ -164,11 +164,11 @@ I advise you to always first update these signatures before doing any scans. Thi
 
 Sometimes we need to execute Defender scans manually. We can do this using 2 separate commands. If doing an incident response, or you expect the endpoint having malicious software -> always do a full scan.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Start-MpScan -ScanType FullScan
 {{< /card >}}
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Start-MpScan -ScanType QuickScan
 {{< /card >}}
 
@@ -182,25 +182,25 @@ You can start scans anytime using PowerShell without waiting for Intune/Defender
 
 To view recently detected threats with their details, execute this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-MpThreatDetection | Select-Object ThreatName, InitialDetectionTime, ActionSuccess, Resources
 {{< /card >}}
 
 To remove all threats detected on your device, execute this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Remove-MpThreat -All
 {{< /card >}}
 
 Remove a specific threat by its ID (replace `ThreatID` with the actual ID), execute this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Remove-MpThreat -ThreatID *ThreatID*
 {{< /card >}}
 
 To remove all detected detected threats instantly, execute this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-MpThreatDetection | Remove-MpThreat
 {{< /card >}}
 
@@ -212,7 +212,7 @@ Get-MpThreatDetection | Remove-MpThreat
 
 To view Defender’s current settings such as real-time monitoring and scanning preferences, execute this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-MpPreference
 {{< /card >}}
 
@@ -226,7 +226,7 @@ You can use this to check any Intune or Group Policy configurations with this co
 
 To get an overview of the current known signatures, execute this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-MpThreatCatalog
 {{< /card >}}
 
@@ -240,7 +240,7 @@ This will give you a list of millions of signature items Microsoft has in its da
 
 You could setup a simple script with all commands above that does a definitions update and then do a scan. You can schedule this using the Windows Task Scheduler.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 # Latest updates
 Update-MpSignature
 # Full scan

@@ -73,7 +73,7 @@ The most easy way to install Azure CLI on Windows is through `winget`.
 
 Open PowerShell as Administrator and run the command below:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 winget install --exact --id Microsoft.AzureCLI
 {{< /card >}}
 
@@ -85,13 +85,13 @@ After the installation is completed, close all open PowerShell and Visual Studio
 
 Then open a new PowerShell window and check if Azure CLI is working:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 az version
 {{< /card >}}
 
 If Azure CLI is installed correctly, the Azure CLI version information will be shown in the terminal.
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 PS C:\Users\InfoJustinVerstijnen> az version
 {
   "azure-cli": "2.87.0",
@@ -110,7 +110,7 @@ Azure CLI is now installed and ready to use. If you get any error on this step, 
 
 When you use Bicep together with Azure CLI, Azure CLI can install and use the Bicep CLI automatically. If Bicep is not installed yet, install it using:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 az bicep install
 {{< /card >}}
 
@@ -120,7 +120,7 @@ Bicep will now be installed.
 
 You can then check the Bicep installation by running this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 az bicep version
 {{< /card >}}
 
@@ -182,7 +182,7 @@ Navigate to the folder of your Bicep project in the Visual Studio Code terminal 
 
 Then run the command to build your Bicep project where the project is validated on errors, compatibility and such:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 az bicep build --file .\main.bicep
 {{< /card >}}
 
@@ -202,7 +202,7 @@ Now we are finally ready to deploy our Bicep project to Azure. We will login to 
 
 Let's sign in to Azure CLI within the Visual Studio Code terminal using this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 az login
 {{< /card >}}
 
@@ -214,7 +214,7 @@ If you have multiple subscriptions, set the subscription you want to use by typi
 
 Now create the resource group for this demonstration deployment:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 az group create --name "rg-jv-biceptst" --location "westeurope"
 {{< /card >}}
 
@@ -222,7 +222,7 @@ az group create --name "rg-jv-biceptst" --location "westeurope"
 
 This successfully created the resource group for the deployment. Here is also where you choose the Azure region of the full deployment. Now we should run a what-if deployment. This is comparable to checking the plan before applying the change. This will give you an overview of what resources are being created. This also shows possible errors.
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 az deployment group what-if `
   --resource-group "rg-jv-biceptst" `
   --template-file .\main.bicep `
@@ -243,7 +243,7 @@ After around 25 seconds, the output will be given and summarized how many resour
 
 Now let's deploy the project to Azure by executing this command block:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 az deployment group create `
   --resource-group "rg-jv-biceptst" `
   --template-file .\main.bicep `
@@ -279,7 +279,7 @@ After the deployment is finished, Azure CLI shows the outputs configured in the 
 
 If you need to remove all the resources created in this guide, delete the resource group:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 az group delete --name "rg-jv-biceptst" --yes --no-wait
 {{< /card >}}
 
@@ -307,13 +307,13 @@ As you can see, Active Directory has been successfully installed and configured.
 
 If you change something in the Bicep setup, for example the VM size, tags, or allowed RDP source IP address, you can update Azure again by running these commands:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 az bicep build --file .\main.bicep
 {{< /card >}}
 
 And then deploy the project again:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 az deployment group create `
   --resource-group "rg-jv-biceptst" `
   --template-file .\main.bicep `

@@ -233,7 +233,7 @@ An session key is encrypted and linked to the Primary Refresh Token which can be
 
 To get all the needed information, we can use this command on the compromised Windows device:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 dsregcmd /status
 {{< /card >}}
 
@@ -267,7 +267,7 @@ On the Entra Connect Server, the attacker can extract the connect credentials to
 
 With this command you can view the complete configuration of the Entra Connect instance:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-ADSyncConnector
 {{< /card >}}
 

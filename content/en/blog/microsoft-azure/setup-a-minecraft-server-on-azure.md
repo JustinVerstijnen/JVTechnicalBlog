@@ -204,7 +204,7 @@ Open Windows Powershell.
 
 Type the following command to login to your server:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 ssh username@ip-address
 {{< /card >}}
 
@@ -230,7 +230,7 @@ Now that we are logged into the server we can finally install Minecraft Server. 
 
 Run the following command to get administrator/sudo access:
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 sudo -s
 {{< /card >}}
 
@@ -240,7 +240,7 @@ Now you see the line went from green to white and starts with "root". This is th
 
 Now run the following command to install the latest updates on Ubuntu:
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 apt-get update
 {{< /card >}}
 
@@ -254,7 +254,7 @@ Now we have to install some dependencies for Minecraft Server to run properly. T
 
 Run the following command to install Java version 21:
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 apt install openjdk-21-jdk-headless -y
 {{< /card >}}
 
@@ -262,7 +262,7 @@ This will take up to around a minute.
 
 After this is done we have to install "unzip". This is a tool to extract ZIP files.
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 apt-get install wget screen unzip -y
 {{< /card >}}
 
@@ -274,7 +274,7 @@ Since we have a secondary disk for Minecraft itself, we have to also configure t
 
 Run the following command to get all disks in a nice overview:
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 lsblk
 {{< /card >}}
 
@@ -284,7 +284,7 @@ In my case, the nvme0n2 disk is the added disk. This can be different on your se
 
 Now we now our disk name, we can format the disk:
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 fdisk /dev/nvme0n2
 {{< /card >}}
 
@@ -297,7 +297,7 @@ This will start an interactive wizard where it wants to know how to format the d
 
 If we now again run the command to list our disk and partitions, we see the change we did:
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 lsblk
 {{< /card >}}
 
@@ -309,7 +309,7 @@ We still need to assign a filesystem to the partition to make it readable. The f
 
 Run the following command and change the disk/partition to your own settings if needed.
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 sudo mkfs.ext4 /dev/nvme0n2p1
 {{< /card >}}
 
@@ -317,19 +317,19 @@ After the command finishes, hit another "Enter" to finish the wizard.
 
 Now we have to create a mount point, tell Linux what folder to access our disk. The folder is called "minecraft-data".
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 mkdir /mnt/minecraft-data
 {{< /card >}}
 
 And now we can finally mount the disk to this folder by running this command:
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 mount /dev/nvme0n2p1 /mnt/minecraft-data
 {{< /card >}}
 
 Let's try if this works :)
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 cd /mnt/minecraft-data
 {{< /card >}}
 
@@ -343,7 +343,7 @@ To automatically mount the secondary disk at boot we have to perform a few steps
 
 Run the following command:
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 blkid /dev/nvme0n2p1
 {{< /card >}}
 
@@ -355,13 +355,13 @@ We have to edit the fstab system file to tell the system part that it must make 
 
 Run the following command to run a text editor to change that fstab file:
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 nano /etc/fstab
 {{< /card >}}
 
 Now we have to add a line of our secondary disk including its mount point and file system. I added the line as needed:
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 UUID=7401b251-e0a0-4121-a99f-f740c6c3ed47 /mnt/minecraft-data ext4 defaults,nofail,x-systemd.device-timeout=10 0 2
 
 {{< /card >}}
@@ -388,7 +388,7 @@ Now we have arrived at the fun part of configuring the server, configuring Minec
 
 Go to the created minecraft data folder, if not already there.
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 cd /mnt/minecraft-data
 {{< /card >}}
 
@@ -396,13 +396,13 @@ We have to download the required files and place them into this folder. The late
 
 First, again acquire Sudo/administrator access:
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 sudo -s
 {{< /card >}}
 
 We can now download the needed file on the server by running this command:
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 wget https://piston-data.mojang.com/v1/objects/e6ec2f64e6080b9b5d9b471b291c33cc7f509733/server.jar
 {{< /card >}}
 
@@ -412,7 +412,7 @@ Now the file is at the right place and ready to start:
 
 We now need to create a file to agree with the End User License Agreement (EULA), and can do this with the following command:
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 echo "eula=true" > eula.txt
 {{< /card >}}
 
@@ -420,7 +420,7 @@ This command creates the file and fills it with the right option.
 
 We can now finally run the server with 28GBs of RAM with the following command:
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 java -Xmx28672M -Xms28672M -jar server.jar nogui
 {{< /card >}}
 
@@ -464,13 +464,13 @@ Now we ran Minecraft server manually at startup, but what we want is that the se
 
 We are going to create a Linux system service for this. Start with running this command:
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 nano /etc/systemd/system/minecraft.service
 {{< /card >}}
 
 This again opens a text editor where we have to paste in some information.
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 [Unit]
 Description=Minecraft Server
 After=network.target
@@ -492,7 +492,7 @@ Then use the shortcut CTRL and X to exit and select Yes to save.
 
 Now run this commands (can be run at once) to refresh the services list and to enable our newly created Minecraft-service:
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 sudo systemctl daemon-reexec
 sudo systemctl daemon-reload
 sudo systemctl enable minecraft.service
@@ -502,13 +502,13 @@ sudo systemctl enable minecraft.service
 
 Now run this command to start Minecraft:
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 sudo systemctl start minecraft
 {{< /card >}}
 
 We can view the status of the service by running this command:
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 sudo systemctl status minecraft
 {{< /card >}}
 
@@ -532,7 +532,7 @@ We can change some server settings and properties on the SSH, like:
 
 All of these settings are in files of the minecraft directory. You can navigate to the minecraft directory by using this command:
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 cd /mnt/minecraft-data
 {{< /card >}}
 
@@ -540,13 +540,13 @@ cd /mnt/minecraft-data
 
 Open the file *server.properties*
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 nano server.properties
 {{< /card >}}
 
 In this file all settings of the server are present. Lets change the status/MOTD message for example:
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 motd=[§6Justin Verstijnen§f] §aOnline
 {{< /card >}}
 
@@ -558,7 +558,7 @@ Now save the file by using CTRL + X and select Yes and hit enter. This saved the
 
 After each change to those files, the service has to be restarted. You can do this with this command:
 
-{{< card code=true header="**BASH**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 systemctl restart minecraft
 {{< /card >}}
 

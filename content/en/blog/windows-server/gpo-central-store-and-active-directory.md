@@ -31,7 +31,7 @@ Before creating the Central Store, it is useful to understand the two different 
 
 For example:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 PolicyDefinitions
 │
 ├── WindowsUpdate.admx
@@ -60,7 +60,7 @@ It is important that the ADMX and ADML files belong together. Copying a new ADMX
 
 For this guide, I will use my Active Directory domain:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 internal.justinverstijnen.nl
 {{< /card >}}
 
@@ -72,13 +72,13 @@ You will need to replace this with your own Active Directory domain name when fo
 
 Before we start to create anything, we should first check if the domain already has a Central Store. Open File Explorer on your Domain Controller or management computer and browse to:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 \\<yourdomain>\SYSVOL\<yourdomain>\Policies
 {{< /card >}}
 
 For my domain this is:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 \\internal.justinverstijnen.nl\SYSVOL\internal.justinverstijnen.nl\Policies
 {{< /card >}}
 
@@ -110,7 +110,7 @@ We will copy this folder `PolicyDefinitions` to the following location:
 
 Click `Copy`. Then navigate back to your SYSVOL folder:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 \\internal.justinverstijnen.nl\SYSVOL\internal.justinverstijnen.nl\Policies
 {{< /card >}}
 
@@ -149,7 +149,7 @@ Our Central Store is working, but over time we will probably need additional Adm
 
 The downloaded Administrative Template package will normally contain one or more `.admx` files and matching `.adml` language files. For example, a package could look like this:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 Administrative Templates
 │
 ├── ExampleApplication.admx
@@ -172,7 +172,7 @@ Then move the .ADML into the newly created `en-US` folder.
 
 Now we can simply hold CTRL and select both files and copy them to this folder:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 \\internal.justinverstijnen.nl\SYSVOL\internal.justinverstijnen.nl\Policies\PolicyDefinitions
 {{< /card >}}
 

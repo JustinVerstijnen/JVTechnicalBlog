@@ -62,7 +62,7 @@ Now open the script by using the "Open" function:
 
 Before we can run, we must change the Powershell Execution policy temporarily. We can do this by typing the command in the blue window below:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-ExecutionPolicy Unrestricted -Scope Process
 {{< /card >}}
 

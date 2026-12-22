@@ -45,7 +45,7 @@ This will return the affected user.
 
 Or you could do this with Microsoft Graph, where the UserId is the ObjectId which we know:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 PS C:\Windows\system32> Get-MgUser -UserId aa5c5d7b-2bde-40f4-94f1-b29ff664e669
 {{< /card >}}
 [![jv-media-5139-64f17b5c6c20.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/how-to-solve-deletingcloudonlyobjectnotallowed-error-entra-connect-sync-5139/jv-media-5139-64f17b5c6c20.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/how-to-solve-deletingcloudonlyobjectnotallowed-error-entra-connect-sync-5139/jv-media-5139-64f17b5c6c20.png)
@@ -60,13 +60,13 @@ Now we know which user gives us the errors, let's solve the problem.
 
 We can solve this problem using Microsoft Graph Powershell. This is the newest Powershell module to manage Microsoft 365 and related services. If you don't already have Microsoft Graph installed, run this command first:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module Microsoft.Graph -Scope CurrentUser
 {{< /card >}}
 
 If you already have it installed, let's proceed to the sign in:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-MgGraph -Scopes User.ReadWrite.All
 {{< /card >}}
 
@@ -74,7 +74,7 @@ You will get a prompt that Microsoft Graph wants to login to your tenant using t
 
 Then we have to execute this command with the username/UPN to set the ImmutableId to null:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Invoke-MgGraphRequest -Method PATCH -Uri "https://graph.microsoft.com/v1.0/Users/user@justinverstijnen.nl" -body '{"OnPremisesImmutableId": null}'
 {{< /card >}}
 

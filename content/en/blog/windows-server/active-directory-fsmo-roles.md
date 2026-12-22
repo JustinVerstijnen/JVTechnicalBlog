@@ -64,7 +64,7 @@ Because Entra Connect Sync is also a critical function of my domain, I placed th
 
 To view how the roles are separated at this time, run this command at one of your AD management servers (or domain controllers):
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 netdom query fsmo
 {{< /card >}}
 
@@ -80,7 +80,7 @@ Here I have separated the roles onto 3 different servers. In Microsoft Azure, I 
 
 We can move those roles with PowerShell by using those commands:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Move-ADDirectoryServerOperationMasterRole -Identity *server* -OperationMasterRole PDCEmulator -Confirm:$false
 {{< /card >}}
 
@@ -92,7 +92,7 @@ Make sure to change the \*server\* placeholder to your server name.
 
 To move all roles to predetermined servers, you can also run all commands at once:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Move-ADDirectoryServerOperationMasterRole -Identity *server* -OperationMasterRole PDCEmulator -Confirm:$false
 Move-ADDirectoryServerOperationMasterRole -Identity *server* -OperationMasterRole InfrastructureMaster -Confirm:$false
 Move-ADDirectoryServerOperationMasterRole -Identity *server* -OperationMasterRole RIDMaster -Confirm:$false

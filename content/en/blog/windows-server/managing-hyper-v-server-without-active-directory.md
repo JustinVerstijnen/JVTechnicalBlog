@@ -58,13 +58,13 @@ Then go back to the home of the sconfig menu, and press number "15" to go to Pow
 
 In Powershell, type in the following command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Enable-PSRemoting
 {{< /card >}}
 
 This enables PowerShell to listen to remote sessions. Then type in a second command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Enable-WSManCredSSP -Role server
 {{< /card >}}
 
@@ -82,7 +82,7 @@ On your workstation where you want to connect with Hyper-V, we need to execute s
 
 Open PowerShell as Administrator here and run this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-NetAdapter | Get-NetConnectionProfile
 {{< /card >}}
 
@@ -92,7 +92,7 @@ This will return the configuration of your network interface card. This must be 
 
 If this is Public, we need to run this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-NetConnectionProfile -InterfaceAlias "Wi-Fi 2" -NetworkCategory Private
 {{< /card >}}
 
@@ -102,19 +102,19 @@ Change the Interface Alias to the output of your command and this will set the i
 
 Now the profile is "Private". Now we need to run another command to add the server to the Trustedhosts file of the workstation. We do this by executing this commands:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Start-Service -Name WinRM
 {{< /card >}}
 
 This starts the WinRM service, now add the server:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-Item WSMan:\localhost\Client\TrustedHosts -Value *servername* -Force
 {{< /card >}}
 
 Change the \*servername\* value to your configured servername. After that we can stop the WinRM service, as you might not want to have this running on your workstation.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Stop-Service -Name WinRM
 {{< /card >}}
 
@@ -144,7 +144,7 @@ We will manage the Hyper-V server now while still being in a workgroup and non-d
 
 If it still doesn't work, you have to add the credentials to your credential manager on the workstation by running this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 cmdkey /add:*servername* /user:justin-admin /pass:Pa$$W0rd!
 {{< /card >}}
 

@@ -96,13 +96,13 @@ Create a new Active Directoy forest when you don't have one.
 
 On the domain controller/management server, you have to first install the following Powershell module:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module AsHciADArtifactsPreCreationTool -Repository PSGallery -Force
 {{< /card >}}
 
 After that, create a new OU for your HCI nodes by using the HCI module (only possible with this module). Change the name of your desired OU to your needs. I created it with the command below:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 New-HciAdObjectsPreCreation -AzureStackLCMUserCredential (Get-Credential) -AsHciOUName "OU=StackHCI,DC=justinverstijnen,DC=nl"
 {{< /card >}}
 
@@ -153,19 +153,19 @@ After the basic configuration of the nodes is complete, we have to do the follow
 
 Install Hyper-V (needed for virtualization purposes)
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All
 {{< /card >}}
 
 After installation of this feature, restart the node. You can do this with the following command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Restart-Computer
 {{< /card >}}
 
 When the node is restarted, install the needed Powershell modules. Install these on all of the nodes.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module AzsHCI.ARCinstaller -Force
 Install-Module Az.Accounts -Force
 Install-Module Az.ConnectedMachine -Force
@@ -174,7 +174,7 @@ Install-Module Az.Resources -Force
 
 After installing all the needed modules, we can register every node to Azure Arc. We can perform this by running the commands below and change the parameters:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $AzureSubscription = "SUBSCRIPTION ID"
 $AzureTenantID = "TENANT ID"
 
@@ -185,7 +185,7 @@ Now you have to login via the Device code on a browser on your local computer or
 
 Now we have to run another command with parameters:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $AzureResourceGroup = "Resource Group Name"
 $AzureARMtoken = (Get-AzAccessToken).Token
 $AzureAccountID = (Get-AzContext).Account.Id
@@ -284,7 +284,7 @@ To test your current configuration of all nodes, run a pre-creation check. A clu
 
 On the Management-server, run the following command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Test-Cluster -Node HCI01 -Include "Storage Spaces Direct", "Inventory", "Network", "System Configuration"
 {{< /card >}}
 
@@ -304,13 +304,13 @@ Create a new Active Directoy forest when you don't have one.
 
 Then, install the needed HCI Powershell module when you don't have it already:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module AsHciADArtifactsPreCreationTool -Repository PSGallery -Force
 {{< /card >}}
 
 After that, create a new OU for your HCI nodes by using the HCI module (only possible with this module). Change the name of your desired OU to your needs. I created it with the command below:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 New-HciAdObjectsPreCreation -AzureStackLCMUserCredential (Get-Credential) -AsHciOUName "OU=StackHCI,DC=justinverstijnen,DC=nl"
 {{< /card >}}
 
@@ -336,13 +336,13 @@ This can be done with the following commands:
 
 On the management-server, define all your cluster nodes by using their computer name of Active Directory:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $ServerList = "HCI01"
 {{< /card >}}
 
 Then prepare the drives with these commands (run all at once) with the following commands:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Invoke-Command ($ServerList) {
     Update-StorageProviderCache
     Get-StoragePool | ? IsPrimordial -eq $false | Set-StoragePool -IsReadOnly:$false -ErrorAction SilentlyContinue
@@ -368,13 +368,13 @@ This will give no output when succeeded:
 
 [![jv-media-374-7c36ca1edcd8.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/azure-stack-hci-host-your-virtual-desktops-locally-with-all-the-best-of-azure-374/jv-media-374-7c36ca1edcd8.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/azure-stack-hci-host-your-virtual-desktops-locally-with-all-the-best-of-azure-374/jv-media-374-7c36ca1edcd8.png)
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 New-Cluster -Name HCI-CLUSTER01 -Node HCI01 -NOSTORAGE -StaticAddress 172.17.90.249
 {{< /card >}}
 
 After creating the cluster, we have to enable Storage Spaces Direct, but without Cache. We do this with the following command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Enable-ClusterStorageSpacesDirect -CacheState Disabled
 {{< /card >}}
 
@@ -394,7 +394,7 @@ After everything for the cluster has been created, we have to create a Cluster S
 
 For Powershell, run the following command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 New-VirtualDisk -StoragePoolFriendlyName S2D* -FriendlyName CSVDisk -Size 240GB -ResiliencySettingName Simple
 {{< /card >}}
 
@@ -421,13 +421,13 @@ By registering the resource providers, you enable every setting needed to use th
 
 After the Resource Providers are registered, we can finally register our cluster to Azure Arc. Go back to your HCI nodes and install the Azure StackHCI Powershell module:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module -Name Az.StackHCI
 {{< /card >}}
 
 After installing the module on every HCI cluster node, we can register the cluster node to Azure. You have to do this on every node, and this cannot be done through Powershell Remote.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Register-AzStackHCI  -SubscriptionId "SUBSCRIPTION ID" -ResourceGroupName jv-test-stackhci -TenantId "TENANT ID" -Region westeurope -ResourceName HCI01
 {{< /card >}}
 

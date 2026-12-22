@@ -33,7 +33,7 @@ Initially, I started with browsing on the internet how to disable this button an
 
 And set the value for "ShowStatus" to 3. However, this didn't work for me, but you can try this by running this command in PowerShell:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-ItemProperty -Path "HKCU:\Software\Microsoft\CTF\LangBar" -Name "ShowStatus" -Value 3
 {{< /card >}}
 
@@ -41,13 +41,13 @@ The way I finally manage to disable the button is to run these commands.
 
 First run this command. This disables the Input manager which loads the language switcher:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 New-ItemProperty -Path "HKCU:\Software\Microsoft\CTF" -Name DisableThreadInputManager -PropertyType DWord -Value 1 -Force
 {{< /card >}}
 
 Then run this command to disable the startup item for the Text Services Framework:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v "ctfmon.exe" /f
 {{< /card >}}
 

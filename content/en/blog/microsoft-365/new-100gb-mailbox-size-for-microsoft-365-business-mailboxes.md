@@ -68,7 +68,7 @@ Of course, we don't just want to assume that the new quota is already active. We
 
 First, install the Exchange Online PowerShell module if it is not already available:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 
 Install-Module ExchangeOnlineManagement -Scope CurrentUser
 
@@ -76,7 +76,7 @@ Install-Module ExchangeOnlineManagement -Scope CurrentUser
 
 Then connect to Exchange Online:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 
 Connect-ExchangeOnline
 
@@ -84,7 +84,7 @@ Connect-ExchangeOnline
 
 Now specify the user principal name of the mailbox you want to check and retrieve its current quota:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 
 $userId = "user@justinverstijnen.nl"
 
@@ -101,7 +101,7 @@ Replace `user@justinverstijnen.nl` with the user principal name or email address
 
 When the mailbox has received the new limits, you should see something similar to this:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 
 IssueWarningQuota        : 98 GB
 ProhibitSendQuota        : 99 GB
@@ -113,7 +113,7 @@ The most important value here is `ProhibitSendReceiveQuota`. This is the actual 
 
 If you want to check all user mailboxes in the tenant at once, we can also do that:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 
 Get-Mailbox -RecipientTypeDetails UserMailbox -ResultSize Unlimited |
     Select-Object DisplayName,
@@ -138,7 +138,7 @@ For example, a mailbox can be eligible for 100 GB while someone previously confi
 
 We can check this with PowerShell as well:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 
 $userId = "user@justinverstijnen.nl"
 
@@ -155,7 +155,7 @@ If the returned quota is still lower than expected, it is worth checking whether
 
 If needed, the following command can be used to configure the mailbox with the new limits. Before doing this, make sure you have the correct mailbox and verify that the assigned subscription actually supports a 100 GB primary mailbox.
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 
 $userId = "user@justinverstijnen.nl"
 

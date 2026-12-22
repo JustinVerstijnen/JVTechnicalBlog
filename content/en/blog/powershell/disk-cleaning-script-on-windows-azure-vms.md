@@ -91,7 +91,7 @@ You can change the schedule very easily by changing the runtime: 0:00 till 23:59
 
 After your schedule is ready, let's ensure we temporarily bypass the Execution Policy by typing the command in the blue window below:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-ExecutionPolicy Unrestricted -Scope Process
 {{< /card >}}
 
@@ -175,13 +175,13 @@ Click "OK" and go to the "Actions" tab. Create a new action.
 
 In the "Program/Script" field, type in the following:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 powershell.exe
 {{< /card >}}
 
 In the "Add arguments (optional):" field, type in the following:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 -ExecutionPolicy Bypass -File C:\Scripts\JV-ServerPeriodicDiskCleanup.ps1
 {{< /card >}}
 [![jv-media-1276-e54f48edbd99.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/disk-cleaning-script-on-windows-azure-vms-1276/jv-media-1276-e54f48edbd99.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/disk-cleaning-script-on-windows-azure-vms-1276/jv-media-1276-e54f48edbd99.png)

@@ -15,7 +15,7 @@ hidden: false
 
 To open the old Devices and Printers control panel window, use the following command in Run or Windows PowerShell:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A}
 {{< /card >}}
 

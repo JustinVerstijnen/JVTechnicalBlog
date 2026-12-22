@@ -138,7 +138,7 @@ Now copy both the Value, which is the secret itself and the Secret ID and store 
 
 We can now use the application details to login to Microsoft Graph with the following script:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 # Fill in these 3 values
 $ApplicationClientId = '<your-app-client-id>'
 $TenantId = '<your-tenant-id>'
@@ -163,13 +163,13 @@ After logging in we can try to get and change information:
 
 Get all Users:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-MgUser
 {{< /card >}}
 
 Create user:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $PasswordProfile = @{
   Password = 'Pa$$w)rd!'
 }
@@ -178,7 +178,7 @@ New-MgUser -Displayname "Test" -MailNickname "test" -Userprincipalname "test@jus
 
 Remove user:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Remove-MgUser -UserId "247f8ec8-c2fc-44a0-9665-48b85c19ada4" -Confirm
 {{< /card >}}
 
@@ -217,7 +217,7 @@ When executed, it asks to login to a tenant. Here you have to login to the tenan
 When prompted that the Execution Policy is restricted, you can use this command below for a one-time bypass until the window closes.
 {{% /alert %}}
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-ExecutionPolicy Unrestricted -Scope Process -Force
 {{< /card >}}
 

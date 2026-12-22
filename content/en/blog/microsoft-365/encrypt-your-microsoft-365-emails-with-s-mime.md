@@ -103,7 +103,7 @@ After the validation is completed, you can download the S/MIME certificate from 
 
 Most providers will give you a couple of download options. For Windows and Outlook, choose the option that gives you a `.pfx` or `.p12` file. This file contains the certificate and the private key. Save the certificate somewhere temporary, for example:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 C:\Temp\smime-certificate.pfx
 {{< /card >}}
 
@@ -160,7 +160,7 @@ Then paste the simple script below and change the parameters on line 1 and 2:
 - Line 1: The name of the certificate provider
 - Line 2: The location where you want to save the single certificate file
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $CertProviderName = "Actalis"
 $SstPath = "C:\JV-Exported-Certs.sst"
 $rootCertificates = Get-ChildItem Cert:\LocalMachine\Root |
@@ -207,13 +207,13 @@ Now we are ready to go to the next step.
 
 Now we have the file with all the information ready to be uploaded, let's make a connection to Exchange Online with PowerShell. If you need to install the module, follow this guide: [https://www.powershellgallery.com/packages/ExchangeOnlineManagement](https://www.powershellgallery.com/packages/ExchangeOnlineManagement)
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-ExchangeOnline
 {{< /card >}}
 
 Then login to your tenant/account with at least Exchange administrator permissions. After a succesful login execute this command to tell Exchange Online which certificate provider you use.
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-SmimeConfig -SMIMECertificateIssuingCA ([System.IO.File]::ReadAllBytes('C:\JV-Exported-Certs.sst'))
 {{< /card >}}
 
@@ -223,7 +223,7 @@ This command should run without any output, which means it completed successfull
 
 After running that command, you can check if the certificate is added succesfully with these commands:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $cfg = Get-SmimeConfig
 $col = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2Collection
 $col.Import($cfg.SMIMECertificateIssuingCA)
@@ -303,7 +303,7 @@ If you get an error that the certificate is not trusted by your organization, ch
 
 Run this command again:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $cfg = Get-SmimeConfig
 $col = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2Collection
 $col.Import($cfg.SMIMECertificateIssuingCA)
@@ -314,7 +314,7 @@ Check if both the Root CA and Intermediate CA from your certificate provider are
 
 If they are missing, export the `.sst` file again and upload it again:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-SmimeConfig -SMIMECertificateIssuingCA ([System.IO.File]::ReadAllBytes('C:\JV-Exported-Certs.sst'))
 {{< /card >}}
 

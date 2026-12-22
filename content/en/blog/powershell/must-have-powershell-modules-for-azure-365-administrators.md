@@ -23,13 +23,13 @@ I use this module almost daily because many modern Microsoft 365 automation task
 
 To install this PowerShell module on your computer, run the following command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module Microsoft.Graph -Scope CurrentUser
 {{< /card >}}
 
 To connect with this module to your Microsoft tenant, use this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-MgGraph
 {{< /card >}}
 
@@ -43,13 +43,13 @@ The Exchange Online module is still a must-have when managing mailboxes, mail fl
 
 To install this PowerShell module on your computer, run the following command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module ExchangeOnlineManagement -Scope CurrentUser
 {{< /card >}}
 
 To connect with this module to your Microsoft tenant, use this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-ExchangeOnline
 {{< /card >}}
 
@@ -65,13 +65,13 @@ The Az module is the main PowerShell module for managing Microsoft Azure resourc
 
 To install this PowerShell module on your computer, run the following command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module Az -Scope CurrentUser
 {{< /card >}}
 
 To connect with this module to your Microsoft tenant, use this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-AzAccount
 {{< /card >}}
 
@@ -85,13 +85,13 @@ Even though this is not a PowerShell module, I still install Azure CLI on every 
 
 To install this module on your computer, run the following command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 winget install --exact --id Microsoft.AzureCLI
 {{< /card >}}
 
 To connect with this module to your Microsoft tenant, use this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 az login
 {{< /card >}}
 
@@ -107,13 +107,13 @@ I mostly use it for reporting and bulk configuration changes.
 
 To install this PowerShell module on your computer, run the following command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module MicrosoftTeams -Scope CurrentUser
 {{< /card >}}
 
 To connect with this module to your Microsoft tenant, use this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-MicrosoftTeams
 {{< /card >}}
 
@@ -135,13 +135,13 @@ For example:
 
 To install this PowerShell module on your computer, run the following command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module Microsoft.Online.SharePoint.PowerShell -Scope CurrentUser
 {{< /card >}}
 
 To connect with this module to your Microsoft tenant, use this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-SPOService -Url https://contoso-admin.sharepoint.com
 {{< /card >}}
 
@@ -157,13 +157,13 @@ This is one of those tools that is really useful for MSPs and security reviews.
 
 <a class="btn btn-primary" href="https://www.powershellgallery.com/packages/maester" target="_blank" rel="noreferrer">Open Maester in PowerShell Gallery</a>
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module Maester -Scope CurrentUser
 {{< /card >}}
 
 To connect with this module to your Microsoft tenant, use this command:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Invoke-Maester
 {{< /card >}}
 
@@ -173,7 +173,7 @@ Invoke-Maester
 
 If you want to prepare a fresh management workstation quickly, you can use the script below to install everything directly. This installs the latest stable versions available from the PowerShell Gallery and Azure CLI through Winget.
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 # Install PowerShell modules
 Install-Module Microsoft.Graph -Scope CurrentUser
 Install-Module ExchangeOnlineManagement -Scope CurrentUser

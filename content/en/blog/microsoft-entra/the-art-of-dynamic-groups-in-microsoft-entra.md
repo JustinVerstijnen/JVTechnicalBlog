@@ -83,7 +83,7 @@ This rule syntax is built up in these 3 rules:
 
 Change the "displayname" property to the starting string of your AVD hosts.
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 (device.displayName -startsWith "vm-jv") and (device.deviceModel -eq "Virtual Machine") and (device.managementType -eq "MDM")
 {{< /card >}}
 
@@ -106,7 +106,7 @@ The rule syntax is built up in these rules:
 
 ### To use it in your environment
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 (user.accountEnabled -eq True) and (user.userType -eq "Member")
 {{< /card >}}
 
@@ -124,7 +124,7 @@ The rule syntax is built up in these rules:
 
 ### To use it in your environment
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 (user.userPrincipalName -endsWith "justinverstijnen.nl")
 {{< /card >}}
 
@@ -142,7 +142,7 @@ The rule syntax is built up in these rules:
 
 ### To use it in your environment
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 (user.department -eq "IT")
 {{< /card >}}
 
@@ -160,7 +160,7 @@ The rule syntax is built up in these rules:
 
 ### To use it in your environment
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 (user.dirSyncEnabled -eq true)
 {{< /card >}}
 
@@ -183,7 +183,7 @@ I know a case where a company has multiple branches and needed this for security
 
 ### The rule syntax is built up in these rules:
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 (user.country -eq "Netherlands") and (user.city -eq "Amsterdam") or (user.city -eq "Den Haag")
 {{< /card >}}
 
@@ -203,7 +203,7 @@ The rule syntax is built up in these rules:
 
 ### To use it in your environment
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 (user.employeeHireDate -ge 2025-01-01)
 {{< /card >}}
 
@@ -222,7 +222,7 @@ The rule syntax is built up in these rules:
 
 ### To use it in your environment
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 (device.deviceOSType -eq "Windows") and (device.deviceOSVersion -ge "10.0.26200.7462")
 {{< /card >}}
 
@@ -241,7 +241,7 @@ The rule syntax is built up in these rules:
 
 ### To use it in your environment
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 (device.deviceManufacturer -eq "Dell") or (device.deviceManufacturer -eq "HP")
 {{< /card >}}
 
@@ -267,26 +267,26 @@ Now is the page of Microsoft filled with every single Service Plan ID available 
 
 Log into Azure AD with Powershell:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-AzureAD
 {{< /card >}}
 
 We can find all licenses and referring Service Plan ID's which your environment is subscribed to by using the following command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-AzureADSubscribedSku | Select-Object -ExpandProperty ServicePlans
 {{< /card >}}
 
 You can also search all Service Plans referring to Windows 365 Cloud PC with the following commands (or different licenses by changing the search string):
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $searchstring = "*CPC*"
 Get-AzureADSubscribedSku | Select-Object -ExpandProperty ServicePlans | Where-Object {$_.ServicePlanName -like $searchstring} | Select-Object ServicePlanId, ServicePlanName
 {{< /card >}}
 
 You will get a output like this with the Service Plan ID's you need.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 ServicePlanId                        ServicePlanName
 -------------                        ---------------
 3efff3fe-528a-4fc5-b1ba-845802cc764f CPC_2
@@ -295,13 +295,13 @@ ServicePlanId                        ServicePlanName
 
 As you can see, I did this for Windows 365, but you can perform this action with every license available in your environment.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 (user.assignedPlans -any (assignedPlan.servicePlanId -eq "3efff3fe-528a-4fc5-b1ba-845802cc764f" -and assignedPlan.capabilityStatus -eq "Enabled"))
 {{< /card >}}
 
 And you can use multiple licenses by adding -OR rules:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 (user.assignedPlans -any (assignedPlan.servicePlanId -eq "2de9c682-ca3f-4f2b-b360-dfc4775db133" -and assignedPlan.capabilityStatus -eq "Enabled")) -or (user.assignedPlans -any (assignedPlan.servicePlanId -eq "9ecf691d-8b82-46cb-b254-cd061b2c02fb" -and assignedPlan.capabilityStatus -eq "Enabled"))
 {{< /card >}}
 

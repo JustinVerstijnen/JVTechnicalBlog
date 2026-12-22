@@ -67,7 +67,7 @@ By default, everything is set to "Dutch" but you can change them. I added links 
 
 Before we can run the script, we have to do a one-time bypass for the Powershell Execution Policy by typing the command in the blue window below:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-ExecutionPolicy Unrestricted -Scope Process
 {{< /card >}}
 
@@ -109,7 +109,7 @@ Perfectly in Dutch settings and ready to go.
 
 Because of usability of my script, I did not include the use of the 24 hour clock because Windows does this because of the culture settings. If wanting to set this manually, you can execute these commands in PowerShell manually:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $24hclock = Get-UICulture
 
 ($24hclock.DateTimeFormat).ShortTimePattern = 'HH:mm'

@@ -32,7 +32,7 @@ Fortunately, we can undo this with some Powershell commands, which I will show y
 
 Start by logging into Exchange Online PowerShell. If you don't have this installed, [click here for instructions](https://learn.microsoft.com/en-us/powershell/exchange/exchange-online-powershell-v2?view=exchange-ps#install-and-maintain-the-exchange-online-powershell-module).
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-ExchangeOnline
 {{< /card >}}
 
@@ -42,13 +42,13 @@ Then fill in your credentials and finish MFA.
 
 When logged in, we can check the tenant dehydration status with this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-OrganizationConfig | ft Identity,IsDehydrated
 {{< /card >}}
 
 This will show something like this:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-OrganizationConfig | ft Identity,IsDehydrated
 
 Identity                               IsDehydrated
@@ -62,13 +62,13 @@ This outputs the status "True", which means we cannot change some settings in ou
 
 The following command disables this mode and makes us able to change things again (when still logged in to Exchange Online Powershell):
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Enable-OrganizationCustomization
 {{< /card >}}
 
 This command takes a few seconds to process, and after this commando we can check the ststua again:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-OrganizationConfig | ft Identity,IsDehydrated
 
 Identity                               IsDehydrated

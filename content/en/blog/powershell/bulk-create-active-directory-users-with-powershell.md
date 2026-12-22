@@ -35,7 +35,7 @@ Fill in the CSV file with all required information.
 
 The script I am using and sharing at this page has the following headings:
 
-{{< card code=true header="**CSV**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 firstname,lastname,username,password
 {{< /card >}}
 
@@ -61,7 +61,7 @@ Download the script file and copy the script and csv file to the same folder on 
 {{% alert color="info" %}}
 Note: If you want to bypass the Powershell Execution Policy in the most effective and secure way possible, use the following command:
 {{% /alert %}}
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-ExecutionPolicy RemoteSigned -Scope Process
 {{< /card >}}
 
@@ -69,7 +69,7 @@ This will allow all scripts to be runned in the Powershell window till it is clo
 
 After running this command you can navigate to the folder where the CSV file and PS1 file are located and run the script by using:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 .\bulk_user.ps1
 {{< /card >}}
 

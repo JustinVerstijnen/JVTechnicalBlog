@@ -43,7 +43,7 @@ If the Windows devices are managed through Active Directory, you can disable Wid
 
 Open the Allow widgets policy and configure it as `Disabled`. The apply and save the setting. You can refresh the computer policies at the client machine by running the following command from an elevated Command Prompt or PowerShell window:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 gpupdate /force
 {{< /card >}}
 
@@ -57,7 +57,7 @@ A restart is required to apply this change.
 
 You can achieve the settings also through PowerShell which does some registry changes. You can use this simple script:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $JVRegPath = "HKLM:\SOFTWARE\Policies\Microsoft\Dsh"
 
 # Checking/creating path

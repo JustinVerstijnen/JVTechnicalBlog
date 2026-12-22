@@ -98,7 +98,7 @@ You can change the schedule very easily by changing the runtime: 0:00 till 23:59
 
 After your schedule is ready, let's ensure we temporarily bypass the Execution Policy by typing the command in the blue window below:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-ExecutionPolicy Unrestricted -Scope Process
 {{< /card >}}
 
@@ -126,7 +126,7 @@ As you can see, the script is succesfully installed to Task Scheduler. This ensu
 
 For demonstration of the clean script, I created a second, simple script that creates 100 dummy files in the C:\Temp directory. This with last write times between 15 and 365 days ago.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $targetFolder = "C:\Temp"
 New-Item -ItemType Directory -Force -Path $targetFolder | Out-Null
 
@@ -149,7 +149,7 @@ After executing the script from my GitHub page, the files older than 30 days onl
 
 Before we can run any of the scripts, we have to do a one-time bypass for the Powershell Execution Policy by typing the command in the blue window below:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-ExecutionPolicy Unrestricted -Scope Process
 {{< /card >}}
 

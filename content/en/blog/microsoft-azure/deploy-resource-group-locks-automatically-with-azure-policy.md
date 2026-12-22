@@ -42,7 +42,7 @@ Go to "Access control (IAM)". Then click on "+ Add" and then "Add custom role".
 
 Here go directly to the "JSON" tab, click "Edit" and paste the code below, and then paste the subscription ID on the placeholder on line 6:
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 {
   "properties": {
     "roleName": "JV-CR-AutomaticLockRGs",

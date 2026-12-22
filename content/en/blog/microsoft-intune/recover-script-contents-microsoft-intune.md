@@ -66,7 +66,7 @@ Now we can retrieve the PowerShell script contents with Graph Explorer and to be
 
 In Graph Explorer, paste the following URL where we will perform the query:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 https://graph.microsoft.com/beta/deviceManagement/deviceManagementScripts
 {{< /card >}}
 
@@ -126,7 +126,7 @@ In the resulting JSON, find you will find the `scriptContent` which is a long Ba
 
 Now open PowerShell on your computer and run the script below, but replace `PASTE_YOUR_BASE64_VALUE_HERE` with the complete `scriptContent` value you copied from Graph Explorer, everything which is between the quotation marks.
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $Base64 = @'
 PASTE_YOUR_BASE64_VALUE_HERE
 '@

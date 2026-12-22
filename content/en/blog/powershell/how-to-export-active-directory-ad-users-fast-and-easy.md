@@ -26,25 +26,25 @@ To export the users without using a script, navigate to your Active Directory ma
 
 Type in the first command to ensure the correct module is loaded:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Import-Module ActiveDirectory
 {{< /card >}}
 
 Then we can execute the command to query all AD users:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $adusers = Get-ADUser -filter * -Properties UserPrincipalName,Mobile,Givenname,sn,name | select UserPrincipalName,Mobile,Givenname,sn,name
 {{< /card >}}
 
 This saves all the users in the $adusers variable. Now let's print this list:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $adusers
 {{< /card >}}
 
 This shows all users in the PowerShell window itself, but we are able to export this to a CSV file:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $adusers | Export-Csv "C:\Users\$env:USERNAME\Desktop\AD_Export.csv" -NTI -Delimiter ";"
 {{< /card >}}
 

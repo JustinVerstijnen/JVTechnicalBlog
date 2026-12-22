@@ -50,7 +50,7 @@ First, sign in to the server that runs Microsoft Entra Connect Sync. Then right-
 
 You can also check the version easily with PowerShell:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-ItemProperty `
     -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*" |
     Where-Object {
@@ -61,7 +61,7 @@ Get-ItemProperty `
 
 The result should show the installed product and version, for example:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 DisplayName                     DisplayVersion
 -----------                     --------------
 Microsoft Entra Connect         2.6.79.0
@@ -84,7 +84,7 @@ Do not stop after checking the version. A server can run a supported version whi
 
 Open PowerShell as administrator on the Microsoft Entra Connect server and run:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-ADSyncEntraConnectorCredential
 {{< /card >}}
 
@@ -154,7 +154,7 @@ Now the actual upgrade will be performed and the syncing process will not work d
 
 Now we have updated our version to the newest available version which is `2.6.92.0` in my case. Let's check this again:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-ItemProperty `
     -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*" |
     Where-Object {
@@ -181,13 +181,13 @@ After this we have to sign in and complete further authentication. The setup of 
 
 After that close any Microsoft Entra Connect windows to make sure the services are running and synchronization works again. Then to check the configuration afterwards, open PowerShell as administrator and run the check again:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Get-ADSyncEntraConnectorCredential
 {{< /card >}}
 
 The expected result is:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 ConnectorIdentityType : Application
 {{< /card >}}
 
@@ -199,7 +199,7 @@ If this shows `Application`, we have updated the authentication correctly. If th
 
 After the upgrade and possible authentication change, we can check if the solution still works by starting a delta synchronization:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Start-ADSyncSyncCycle -PolicyType Delta
 {{< /card >}}
 

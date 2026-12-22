@@ -97,7 +97,7 @@ Now we need to place the Deploy to Azure button somewhere. This can also be a we
 
 The base URL is this:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 https://portal.azure.com/#create/Microsoft.Template/uri/
 {{< /card >}}
 
@@ -107,7 +107,7 @@ After the `uri/` part, we need to paste our encoded URL part. You can use this e
 
 Paste in your URL into that tool, and click "Encode". Then copy and paste that value in yo create a full URL like done below:
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FJustinVerstijnen%2FAzureDeploymentTemplates%2Frefs%2Fheads%2Fmain%2Fazurevirtualdesktopkerberos%2Fmain.json
 {{< /card >}}
 
@@ -125,7 +125,7 @@ The URL works, which is fantastic. Now let's dive into how to get that nice "Dep
 
 We now need to turn the URL into a nice and tailored Deploy to Azure button. You can do this in HTML and Markdown using this HTML code:
 
-{{< card code=true header="**HTML**" lang="html" >}}
+{{< card code=true header="Plain text" lang="html" >}}
 <a href="https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FJustinVerstijnen%2FJV-Azure-Deployment-Templates%2Frefs%2Fheads%2Fmain%2Fazurevirtualdesktopkerberos%2Fmain.json" target="_blank" rel="noopener noreferrer">
 <img src="https://aka.ms/deploytoazurebutton" alt="Deploy to Azure"/>
 </a>

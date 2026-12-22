@@ -183,7 +183,7 @@ Resolve-DnsName azuretest.cloudmysteries.nl
 
 Which outputs, if found:
 
-{{< card code=true header="Plain" lang="Plain" >}}
+{{< card code=true header="Plain text" lang="Plain" >}}
 Name                                           Type   TTL   Section    IPAddress
 ----                                           ----   ---   -------    ---------
 azuretest.cloudmysteries.nl                    A      3600  Answer     1.2.3.4

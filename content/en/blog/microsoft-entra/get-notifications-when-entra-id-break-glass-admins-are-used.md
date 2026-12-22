@@ -82,7 +82,7 @@ We can select a predefined query, but I have some for you that are specific for 
 
 - 1. To get all successful login attempts for one specific account:
 
-{{< card code=true header="**KUSTO**" lang="kusto" >}}
+{{< card code=true header="KQL" lang="kusto" >}}
 SigninLogs
 | where UserPrincipalName == "account@domain.com"
 | where ResultType == 0
@@ -92,7 +92,7 @@ SigninLogs
 
 - 2. To get all unsuccesful login attempts for one specific account:
 
-{{< card code=true header="**KUSTO**" lang="kusto" >}}
+{{< card code=true header="KQL" lang="kusto" >}}
 SigninLogs
 | where UserPrincipalName == "account@domain.com"
 | where ResultType != 0
@@ -102,7 +102,7 @@ SigninLogs
 
 - 3. To get all login attempts, successful and unsuccesful:
 
-{{< card code=true header="**KUSTO**" lang="kusto" >}}
+{{< card code=true header="KQL" lang="kusto" >}}
 SigninLogs
 | where UserPrincipalName == "account@domain.com"
 | project TimeGenerated, UserPrincipalName, IPAddress, Location, ResultType, ResultDescription, ConditionalAccessStatus, AuthenticationRequirement

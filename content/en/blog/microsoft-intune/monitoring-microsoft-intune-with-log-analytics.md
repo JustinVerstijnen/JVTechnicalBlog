@@ -154,7 +154,7 @@ We can now perform some Kusto Query Language (KQL) queries to find specific info
 
 In the Query window, type only the text below and click `Run`.
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 IntuneDevices
 {{< /card >}}
 
@@ -164,7 +164,7 @@ We will be presented with some information about our devices which we can expand
 
 Now we could filter really easily the information we need. Let's say, we only want to see the coloms DeviceName, UPN, OS and Model. We could run this query:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 IntuneDevices
 | project DeviceName, UPN, OS, Model
 {{< /card >}}
@@ -185,7 +185,7 @@ Now that we verified the data is available, we can use KQL queries to retrieve i
 
 This query shows a list of all devices in Intune with the most important columns which I added some formattings to:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 IntuneDevices
 | where OS =~ "Windows" and EncryptionStatusString !~ "Encrypted"
 | extend Compliance = strcat(iff(CompliantState =~ "Compliant", "✅ ", "❌ "), CompliantState)
@@ -199,7 +199,7 @@ IntuneDevices
 
 This gives a really nice overview of how active devices are, their Encryption status and their Compliance status. Any device who has one of the two red needs some attention. You can also change the last line to order devices on another column, like LastSeen:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 | order by LastSeen asc
 {{< /card >}}
 
@@ -209,7 +209,7 @@ This will order the devices on ascending Last Seen status, most inactive devices
 
 This query shows a bar diagram of all devices per platform:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 IntuneDevices
 | summarize DeviceCount = count() by Platform = tostring(OS)
 | order by DeviceCount desc
@@ -222,7 +222,7 @@ IntuneDevices
 
 This query shows a circle diagram and the device compliance status per platform. In my case, only one device is available and shows as Compliant:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 IntuneDeviceComplianceOrg
 | where isnotempty(OS)
 | summarize Devices = count() by OS, ComplianceState
@@ -237,7 +237,7 @@ IntuneDeviceComplianceOrg
 
 Now we will dive deeper into Administrator activities, as this is one of the core enhancements. We can find all information by simply typing the name of the table, this shows what information is available for creating custom queries on:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 IntuneAuditLogs
 {{< /card >}}
 
@@ -255,7 +255,7 @@ As we can see, a Configuration Policy was created and assigned to a group. This 
 
 We could now perform a search into the logs of the last 180 days with this query:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 IntuneAuditLogs
 | where TimeGenerated >= ago(180d)
 | project TimeGenerated, Identity, OperationName, Category, ResultType, ResultDescription
@@ -268,7 +268,7 @@ As you just enabled the workspace and data ingestion, not much will show but aft
 
 We could also look for deleted Intune objects in the logs by firing this query which search the audit logs for operations containing the word `Delete`:
 
-{{< card code=true header="**Plain text**" lang="text" >}}
+{{< card code=true header="Plain text" lang="text" >}}
 IntuneAuditLogs
 | where TimeGenerated >= ago(180d)
 | where OperationName contains "Delete"

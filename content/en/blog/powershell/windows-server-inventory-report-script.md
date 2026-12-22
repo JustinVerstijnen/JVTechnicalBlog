@@ -47,7 +47,7 @@ The script I have made creates a full system configuration report which shows us
 
 I have uploaded this script to the PowerShell Gallery for quick and easy installation/use. You can download and install the script by typing this into your PowerShell window:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Script JV-ServerInventoryReport
 {{< /card >}}
 
@@ -57,7 +57,7 @@ At the question for the untrusted repository, answer "Yes to all" (A).
 
 Now the script is installed, and we can execute it by running:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 JV-ServerInventoryReport
 {{< /card >}}
 
@@ -99,7 +99,7 @@ Review the script to understand what it does. This is always a good recommendati
 
 After reviewing, run the following command to temporarily disable the PowerShell execution policy:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-ExecutionPolicy Unrestricted -Scope Process
 {{< /card >}}
 
@@ -111,7 +111,7 @@ Then run the script by clicking the "Play" button:
 
 The script will run. This takes about 30 seconds. After it has been succesfully completed, the HTML-file will be placed on the desktop (or other location if you specify this while running).
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 PS C:\Users\justin-admin> Set-ExecutionPolicy Unrestricted -Scope Process
 
 PS C:\Users\justin-admin> C:\Users\justin-admin\Downloads\JV-ServerInventoryReport-main\JV-ServerInventoryReport.ps1

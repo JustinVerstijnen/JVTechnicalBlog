@@ -27,7 +27,7 @@ First, we need to install the Universal Print PowerShell module. This module con
 
 Open up your PowerShell window and execute this command to install this module:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Install-Module UniversalPrintManagement -Scope CurrentUser
 {{< /card >}}
 
@@ -41,7 +41,7 @@ The Module installation can take up to some minutes, in my case this was around 
 
 Now that we have our module installed, we are ready to connect your PowerShell session to Universal Print. Run this command to connect to your Microsoft Entra tenant:
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-UPService
 {{< /card >}}
 
@@ -63,7 +63,7 @@ Copy this value as we will need this Id in our PowerShell command. Please double
 
 Now remove the connector by running the command below. Replace the example ConnectorId with the ConnectorId of the connector you want to remove.
 
-{{< card code=true header="**PowerShell**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Remove-UPConnector -ConnectorId c9af1827-e34a-4292-9614-8a892c332e54
 {{< /card >}}
 

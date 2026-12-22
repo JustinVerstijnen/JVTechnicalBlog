@@ -33,7 +33,7 @@ On the endpoint you have to enable WinRM. This can be done manually with one sim
 
 Simple and one command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 winrm quickconfig
 {{< /card >}}
 
@@ -69,25 +69,25 @@ Now we have a GPO to enable WinRM on all endpoints. Apply this to the OU with th
 
 To configure your trustedhosts you can use a simple command on your management server:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-Item WSMan:\localhost\Client\TrustedHosts #IP-address#
 {{< /card >}}
 
 You can use IP-addresses, DNS-names, FQDNs and wildcards. To add a whole subnet (like 10.20.0.0/24) to your trustedhosts list, use the following command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-Item WSMan:\localhost\Client\TrustedHosts -Value "10.20.0.*"
 {{< /card >}}
 
 Another really unsafe option is to add everything to your TrustedHosts list (not recommended):
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Set-Item WSMan:\localhost\Client\TrustedHosts -Value "*"
 {{< /card >}}
 
 One small note: we use the command Set-Item. This will set the complete TrustedHosts setting to the setting in your command and will overwrite all existing entries. We can also use the following command to add an entry with keeping the current configuration:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Add-Item WSMan:\localhost\Client\TrustedHosts -Value "10.20.0.*"
 {{< /card >}}
 
@@ -101,7 +101,7 @@ If you have set this up like one of the methods above, we are all set and done.
 
 To start using a PowerShell remote session after you have done all the prerequisites, use the command below:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Enter-PSSession -ComputerName 10.20.0.1
 {{< /card >}}
 
@@ -109,7 +109,7 @@ You get a prompt to logon with your credentials. The account has to be member of
 
 Now we are logged in and we can execute commands like being locally on the server.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 [JV-TEST-SERVER]: PS C:\Users\justinverstijnen\Documents>
 {{< /card >}}
 
@@ -121,7 +121,7 @@ To automate some tasks, we can execute commands on our management server on mult
 
 We can do this with the Invoke-Command command. In the brackets we can paste our script or command to execute on the endpoints.
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Invoke-Command -Computername Server1,Server2,Server3,Server4,Server5 -Scriptblock {gpupdate /force}
 {{< /card >}}
 
@@ -131,7 +131,7 @@ Invoke-Command -Computername Server1,Server2,Server3,Server4,Server5 -Scriptbloc
 
 With Powershell remoting we can also save sessions in a parameter. We mostly use this to execute a script on multiple servers. This can also be done to use it with the Invoke-Command above This works like:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $sessions = New-PSSession -ComputerName Server01, Server02, Server03
 
 Invoke-Command -Session $sessions -ScriptBlock { gpupdate /force }

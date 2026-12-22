@@ -55,25 +55,25 @@ On our server or workstation where you want to setup the connection, we can gene
 
 Let's open PowerShell to generate a new Self Signed certificate. Make sure to change the *\*certificatename* to your own value:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 New-SelfSignedCertificate -Subject *certificatename* -CertStoreLocation Cert:\CurrentUser\My
 {{< /card >}}
 
 Then we have to get the certificate to prepare it for exporting:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $Cert = Get-ChildItem -Path Cert:\CurrentUser\My | Where-Object {$_.Subject -eq "CN=*certificatename*"}
 {{< /card >}}
 
 Then give your certificate a name:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $CertCerPath = "Certificate.cer"
 {{< /card >}}
 
 And then export it to a file using the settings we did above:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Export-Certificate -Cert $Cert -FilePath $CertCerPath -Type CERT
 {{< /card >}}
 
@@ -95,7 +95,7 @@ Now you will see the certificate uploaded:
 
 Now we have the thumbprint of the certificate, which is a identifier of the certificate. You can also get this on the server where you just generated the certificate:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $cert.Thumbprint
 {{< /card >}}
 
@@ -115,7 +115,7 @@ Install-Module Microsoft.Graph -Scope CurrentUser -Repository PSGallery -Force
 
 We can now logon to Microsoft Graph using this certificate, we must first fill in the parameters on your server:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 $clientId = "your client-id"
 $tenantId = "your tenant-id"
 $thumbprint = "your thumbprint"
@@ -127,7 +127,7 @@ Make sure you use your own client ID, Tenant ID and certificate thumbprint.
 
 Now let's connect to Graph with your certificate and settings:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 Connect-MgGraph `
     -ClientId $clientId `
     -TenantId $tenantId `

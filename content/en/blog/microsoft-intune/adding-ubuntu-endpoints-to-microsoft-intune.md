@@ -115,7 +115,7 @@ Then click "Add dynamic query" to add filtering on what devices must be added to
 
 You can also walk the fast path and copy the complete Rule syntax below into your Dynamic rule syntax:
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 (device.deviceOSType -eq "Linux") and (device.deviceManagementAppId -eq "0000000a-0000-0000-c000-000000000000")
 {{< /card >}}
 
@@ -165,13 +165,13 @@ From there, right-click unused space and select "Open with Terminal" to open the
 
 Now run this command in the Terminal to make the just downloaded script ready to be executed:
 
-{{< card code=true header="**Bash**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 chmod +x installer.sh
 {{< /card >}}
 
 Then run this command to actually run the script:
 
-{{< card code=true header="**Bash**" lang="bash" >}}
+{{< card code=true header="Bash" lang="bash" >}}
 ./installer.sh --verbose
 {{< /card >}}
 

@@ -128,7 +128,7 @@ Click on the "RDP" inbound network rule.
 
 Set the source to "IP Addresses" and fill your IP addresses in here. This must be comma separated, a range or a CIDR network.
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 12.34.56.78,78.56.34.12
 {{< /card >}}
 
@@ -148,7 +148,7 @@ To make Entra ID authentication and your RDP client word, A public DNS (A record
 
 Let's test it after configuring:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 ping vm-jv-entra.justinverstijnen.nlPinging vm-jv-entra.justinverstijnen.nl [20.229.85.39] with 32 bytes of data:
 Request timed out.
 {{< /card >}}
@@ -205,7 +205,7 @@ Now connect to your server using the FQDN hostname: _vm-jv-entra.justinverstijne
 
 Now we will be logged into the virtual machine. We can check the Entra ID status by firing this command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="PowerShell" lang="powershell" >}}
 dsregcmd /status
 {{< /card >}}
 

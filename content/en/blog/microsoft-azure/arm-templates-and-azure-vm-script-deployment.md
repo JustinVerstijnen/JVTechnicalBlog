@@ -133,7 +133,7 @@ I use a template to deploy an VM with Active Directory everytime I need an Activ
 
 We can add this **Custom Script Extension** block to our ARM template.json file:
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 {
   "type": "Microsoft.Compute/virtualMachines/extensions",
   "name": "[concat(parameters('virtualMachineName'), '/CustomScriptExtension')]",

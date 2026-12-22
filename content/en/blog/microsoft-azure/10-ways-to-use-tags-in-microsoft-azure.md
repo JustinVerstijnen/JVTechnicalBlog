@@ -160,7 +160,7 @@ This will be very useful if you are deploying your infrastructure with IaC solut
 
 An example of this code can look like this:
 
-{{< card code=true header="**JSON**" lang="json" >}}
+{{< card code=true header="JSON" lang="json" >}}
 # Variables
 variable "version" {
   type        = string
