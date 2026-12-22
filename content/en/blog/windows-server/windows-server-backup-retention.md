@@ -13,6 +13,8 @@ For more information about the wbadmin tool, see:
 
 [https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin)
 
+---
+
 ## The Script
 
 With this small script/command based on wbadmin we can remove old backups while keeping the last 30 items for example. This retains the data for 30 days while also keeping your storage nice and clean.
@@ -33,7 +35,9 @@ wbadmin delete backup -keepVersions:30 -quiet
 - `-keepVersions:30` Keeps the 30 most recent backups and deletes all older backups.
 - `-quiet` Prevents confirmation prompts (Y/N) and avoids showing a command window to interactive users.
 
-You can change the amount of backups to keep according to your needs and storage by changing the 30 to a lower or higher number. Just check what your storage limit is and the size of one backup, and size the amount of backups 
+You can change the amount of backups to keep according to your needs and storage by changing the 30 to a lower or higher number. Just check what your storage limit is and the size of one backup, and size the amount of backups.
+
+---
 
 ## Scheduled Task
 
