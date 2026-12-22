@@ -1,11 +1,11 @@
 ---
 title: "Windows Server Backup Retention"
+slug: "windows-server-backup-retention"
 date: 2024-04-30
 tags:
 - Step by Step Guides
 categories:
 - Windows Server
-slug: "windows-server-backup-retention"
 description: "This page explains a simple script/task to have backup retention for Windows Server Backup."
 ---
 
@@ -15,11 +15,11 @@ For more information about the wbadmin tool, see:
 
 ## The Script
 
-With this small script based on wbadmin we can remove old backups while keeping the last 30 items for example. This retains the data for 30 days while also keeping your storage nice and clean.
+With this small script/command based on wbadmin we can remove old backups while keeping the last 30 items for example. This retains the data for 30 days while also keeping your storage nice and clean.
 
 The script itself consists of the following command:
 
-{{< card code=true header="**POWERSHELL**" lang="powershell" >}}
+{{< card code=true header="**PowerShell**" lang="powershell" >}}
 wbadmin delete backup -keepVersions:30 -quiet
 {{< /card >}}
 
@@ -27,13 +27,13 @@ wbadmin delete backup -keepVersions:30 -quiet
 
 ### Explanation of the command
 
-- **wbadmin:** The command-line tool that makes this solution possible. It is part of Windows Server Backup.
-- **delete:** Indicates that a delete operation should be performed.
-- **backup:** Specifies what should be deleted: backups.
-- **-keepVersions:30** Keeps the 30 most recent backups and deletes all older backups.
-- **-quiet:** Prevents confirmation prompts (Y/N) and avoids showing a command window to interactive users.
+- `wbadmin` The command-line tool that makes this solution possible. It is part of Windows Server Backup.
+- `delete` Indicates that a delete operation should be performed.
+- `backup` Specifies what should be deleted: backups.
+- `-keepVersions:30` Keeps the 30 most recent backups and deletes all older backups.
+- `-quiet` Prevents confirmation prompts (Y/N) and avoids showing a command window to interactive users.
 
-You can change the amount of backups to keep according to your needs and storage by changing the 30 to a lower or higher number.
+You can change the amount of backups to keep according to your needs and storage by changing the 30 to a lower or higher number. Just check what your storage limit is and the size of one backup, and size the amount of backups 
 
 ## Scheduled Task
 
@@ -43,8 +43,8 @@ Make sure the task runs outside the regular backup window, as running it during 
 
 To open the Windows Task Scheduler:
 
-- Type “Task Scheduler” in the Start menu, or
-- Run taskschd.msc
+- Type `Task Scheduler` in the Start menu, or
+- Run `taskschd.msc`
 
 The perform the following tasks:
 
