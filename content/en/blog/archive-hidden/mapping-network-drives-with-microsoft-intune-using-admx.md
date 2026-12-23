@@ -59,7 +59,9 @@ The Drive Mapping ADMX and ADML used as the basis for this configuration can be 
 
 ## Step 1: Download the Drive Mapping ADMX files
 
-First, download the Drive Mapping template.
+First, download the Drive Mapping template from here:
+
+<a class="btn btn-primary" href="https://github.com/JustinVerstijnen/DriveMappingsADMX" target="_blank" rel="noreferrer">Download ADMX template</a>
 
 The package contains the ADMX policy definition and its accompanying ADML language file. We need both files because Intune imports the policy definition together with its language resources.
 
@@ -67,28 +69,39 @@ Extract the downloaded package before continuing. You should now have the files 
 
 ---
 
-## Step 2: Import the ADMX template
+## Step 2: Import the Windows ADMX
 
-Open the [Microsoft Intune admin center](https://intune.microsoft.com) and navigate to `Devices`, then to `Manage devices` > `Configuration`, open `Import ADMX`, and select `Import`.
-
-Upload the Drive Mapping `.admx` file and its corresponding `.adml` file.
-
-Wait until the imported template reports that it is available before trying to use it in a policy.
-
-One thing to keep in mind is that custom ADMX files can have dependencies on other ADMX files. Microsoft recommends importing these dependencies first.
-
-You can identify dependencies by opening the ADMX in a text editor and checking the `policyNamespaces` section for `using` entries.
-
-For example:
+Before we can import the Drive Maps files, we first need to import the Windows ADMX files. This is a dependency for the drive mappings settings to actually apply. You can find these files in your own Windows installation (or a random reference PC) or [download them here](https://www.microsoft.com/en-us/download/details.aspx?id=108847):
 
 {{< card code=true header="Plain text" lang="text" >}}
-<policyNamespaces>
-  <target prefix="example" namespace="Example.Policies" />
-  <using prefix="windows" namespace="Microsoft.Policies.Windows" />
-</policyNamespaces>
+C:\Windows\PolicyDefinitions\Windows.admxC:\Windows\PolicyDefinitions\en-US\Windows.adml
 {{< /card >}}
 
-In this example, the template has a dependency on the Windows namespace. Microsoft specifically notes that some custom templates require `Windows.admx` to be imported first.
+Copy those files out of the Windows folder and open the [Microsoft Intune admin center](https://intune.microsoft.com) and navigate to `Devices`, then to `Windows` and click `Configuration`.
+
+From there click the `Import ADMX` tab, and click the `+ Import` button. Here select the just copied ADMX and ADML files:
+
+[![jv-media-8554-ffcb9e72ce3e.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-ffcb9e72ce3e.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-ffcb9e72ce3e.png)
+
+Then click `Next` and finish the wizard, the files will be imported by Intune and available for use in some minutes.
+
+[![jv-media-8554-ecafa1c2b165.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-ecafa1c2b165.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-ecafa1c2b165.png)
+
+---
+
+## Step 3: Import the Drive Maps ADMX
+
+Open the [Microsoft Intune admin center](https://intune.microsoft.com) and navigate to `Devices`, then to `Windows` and click `Configuration`.
+
+From there click the `Import ADMX` tab, and click the `+ Import` button. Here select the just downloaded ADMX and ADML files:
+
+[![jv-media-8554-b37e46cd3c30.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-b37e46cd3c30.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-b37e46cd3c30.png)
+
+Then click `Next` and finish the wizard, the files will be again imported by Intune and available for use in some minutes.
+
+[![jv-media-8554-c036142d8757.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-c036142d8757.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-c036142d8757.png)
+
+Now we can proceed by creating the policy.
 
 ---
 
@@ -96,7 +109,7 @@ In this example, the template has a dependency on the Windows namespace. Microso
 
 Once the template has successfully been imported, we can create a configuration profile using its settings.
 
-In the [Microsoft Intune admin center](https://intune.microsoft.com), navigate to `Devices`  , then to  `Manage devices C` nfiguration" > "Create" > "New policy".
+In the [Microsoft Intune admin center](https://intune.microsoft.com), navigate to `Devices`  , then to  `Manage devices` configuration" > "Create" > "New policy".
 
 Configure:
 
@@ -105,9 +118,7 @@ Configure:
 | Platform | Windows 10 and later |
 | Profile type | Settings catalog |
 
-Select **"Create"** and provide a recognizable name, for example: Windows - Drive Mappings
-
-Continue to the configuration settings.
+Select `Create` and provide a recognizable name, for example: Windows - Drive Mappings Continue to the configuration settings.
 
 ---
 
