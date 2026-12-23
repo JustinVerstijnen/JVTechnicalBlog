@@ -63,17 +63,13 @@ First, download the Drive Mapping template.
 
 The package contains the ADMX policy definition and its accompanying ADML language file. We need both files because Intune imports the policy definition together with its language resources.
 
-Extract the downloaded package before continuing.
-
-You should now have the files required for importing the custom Administrative Template into Intune.
+Extract the downloaded package before continuing. You should now have the files required for importing the custom Administrative Template into Intune. Let's advance to step 2.
 
 ---
 
 ## Step 2: Import the ADMX template
 
-Open the [Microsoft Intune admin center](https://intune.microsoft.com).
-
-Navigate to **"Devices" > "Manage devices" > "Configuration"**, open **"Import ADMX"**, and select **"Import"**.
+Open the [Microsoft Intune admin center](https://intune.microsoft.com) and navigate to `Devices`, then to `Manage devices` > `Configuration`, open `Import ADMX`, and select `Import`.
 
 Upload the Drive Mapping `.admx` file and its corresponding `.adml` file.
 
@@ -85,12 +81,12 @@ You can identify dependencies by opening the ADMX in a text editor and checking 
 
 For example:
 
-```xml
+{{< card code=true header="Plain text" lang="text" >}}
 <policyNamespaces>
   <target prefix="example" namespace="Example.Policies" />
   <using prefix="windows" namespace="Microsoft.Policies.Windows" />
 </policyNamespaces>
-```
+{{< /card >}}
 
 In this example, the template has a dependency on the Windows namespace. Microsoft specifically notes that some custom templates require `Windows.admx` to be imported first.
 
@@ -100,7 +96,7 @@ In this example, the template has a dependency on the Windows namespace. Microso
 
 Once the template has successfully been imported, we can create a configuration profile using its settings.
 
-In the [Microsoft Intune admin center](https://intune.microsoft.com), navigate to **"Devices" > "Manage devices" > "Configuration" > "Create" > "New policy"**.
+In the [Microsoft Intune admin center](https://intune.microsoft.com), navigate to `Devices`  , then to  `Manage devices C` nfiguration" > "Create" > "New policy".
 
 Configure:
 
@@ -109,11 +105,7 @@ Configure:
 | Platform | Windows 10 and later |
 | Profile type | Settings catalog |
 
-Select **"Create"** and provide a recognizable name, for example:
-
-```
-Windows - Drive Mappings
-```
+Select **"Create"** and provide a recognizable name, for example: Windows - Drive Mappings
 
 Continue to the configuration settings.
 
@@ -127,17 +119,18 @@ Configure the drive letter that you want to deploy and specify its UNC path.
 
 For example:
 
-```
+{{< card code=true header="Plain text" lang="text" >}}
 Drive letter: H:
-Remote path: \\fileserver\home
-```
+Remote path: \\jv-file-srv01\home
+{{< /card >}}
 
-Additional drive letters can be configured in the same profile:
+Additional drive letters can be configured in the same profile, for example:
 
-```
-P: -> \\fileserver\projects
-S: -> \\fileserver\shared
-```
+{{< card code=true header="Plain text" lang="text" >}}
+H: -> \\jv-file-srv01\home
+P: -> \\jv-file-srv01\projects
+S: -> \\jv-file-srv01\scans
+{{< /card >}}
 
 Make sure that the UNC paths are reachable from the devices receiving the configuration. Devices outside the corporate network may therefore require something such as a VPN connection before the mapped drives become usable.
 
@@ -145,7 +138,7 @@ Make sure that the UNC paths are reachable from the devices receiving the config
 
 ## Step 5: Assign the policy
 
-After configuring the required drive mappings, continue to **"Assignments"**.
+After configuring the required drive mappings, continue to `Assignments`.
 
 Assign the policy to the Microsoft Entra ID group containing the users or devices that need the mapped drives.
 
@@ -162,14 +155,6 @@ Once the policy has applied, sign out and sign back into Windows if the drive do
 Open File Explorer and select **"This PC"**.
 
 The configured network drive should now be visible with the drive letter that was configured in the Intune policy.
-
-For our example, this would give us something similar to:
-
-```
-H: \\fileserver\home
-P: \\fileserver\projects
-S: \\fileserver\shared
-```
 
 Opening one of these drives should connect the user to the corresponding SMB share.
 
