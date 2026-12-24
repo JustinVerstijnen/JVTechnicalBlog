@@ -84,6 +84,8 @@ Then click `Next` and finish the wizard, the files will be imported by Intune an
 
 Now that the Windows ADMX is available we can advance to the next step.
 
+{{< ads >}}
+
 ---
 
 ## Step 3: Import the Drive Maps ADMX
