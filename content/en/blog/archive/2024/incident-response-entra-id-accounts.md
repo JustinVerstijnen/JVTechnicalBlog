@@ -181,7 +181,7 @@ Store the temporary password securely until the recovery phase is completed, as 
 
 At this stage, the attacker should no longer have access. We will now verify whether persistence or backdoors were left behind. Do not allow the user to continue working yet during this phase as possible backdoors or other manipulations can be possibly active.
 
-### 3.1 Unblock the User Account (NOG NAAR KIJKEN)
+### 3.1 Unblock the User Account
 
 Unblock the account temporarily for recovery actions. Then we can sign in as the user to inspect the environment.
 
