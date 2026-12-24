@@ -47,13 +47,8 @@ For this configuration, we need:
 - Windows devices managed through Microsoft Intune
 - Access to the Microsoft Intune admin center at https://intune.microsoft.com
 - An account with sufficient permissions to manage configuration policies
-- A Drive Mapping ADMX and matching en-US ADML file
 - Network and authentication access to the SMB file server
 - UNC paths for the shares we want to map
-
-Microsoft currently documents custom ADMX/ADML import in Intune as a Public Preview feature. Microsoft also documents a maximum of 20 imported ADMX files, with each ADMX file limited to 1 MB. Only one ADML file can be uploaded for each ADMX file, and the supported ADML language is en-US.
-
-The Drive Mapping ADMX and ADML used as the basis for this configuration can be downloaded from the Call4Cloud article referenced in the Sources section.
 
 ---
 
@@ -87,13 +82,15 @@ Then click `Next` and finish the wizard, the files will be imported by Intune an
 
 [![jv-media-8554-ecafa1c2b165.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-ecafa1c2b165.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-ecafa1c2b165.png)
 
+Now that the Windows ADMX is available we can advance to the next step.
+
 ---
 
 ## Step 3: Import the Drive Maps ADMX
 
-Open the [Microsoft Intune admin center](https://intune.microsoft.com) and navigate to `Devices`, then to `Windows` and click `Configuration`.
+Now we need to import the actual Drive Mappings files. Once again open the [Microsoft Intune admin center](https://intune.microsoft.com) and navigate to `Devices`, then to `Windows` and click `Configuration`.
 
-From there click the `Import ADMX` tab, and click the `+ Import` button. Here select the just downloaded ADMX and ADML files:
+From there click the `Import ADMX` tab again, and click the `+ Import` button. Here select the just downloaded ADMX and ADML files:
 
 [![jv-media-8554-b37e46cd3c30.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-b37e46cd3c30.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-b37e46cd3c30.png)
 
@@ -105,81 +102,43 @@ Now we can proceed by creating the policy.
 
 ---
 
-## Step 3: Create the configuration profile
+## Step 4: Create the configuration profile
 
-Once the template has successfully been imported, we can create a configuration profile using its settings.
+Once the template has successfully been imported, we can create a configuration profile using its settings. We now need to define the actual drive letters and SMB paths of the folders. In the [Microsoft Intune admin center](https://intune.microsoft.com), navigate to `Devices`  , then to  `Windows`  and click `Configuration`. Create a new policy here using Windows 10 and later and Templates:
 
-In the [Microsoft Intune admin center](https://intune.microsoft.com), navigate to `Devices`  , then to  `Manage devices` configuration" > "Create" > "New policy".
+[![jv-media-8554-823e0338535f.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-823e0338535f.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-823e0338535f.png)
 
-Configure:
+Select the `Imported Administrative Templates` section to make use of the settings we just imported and click `Create.`Provide a descriptive name and description:
 
-| Setting | Value |
-| --- | --- |
-| Platform | Windows 10 and later |
-| Profile type | Settings catalog |
+[![jv-media-8554-b5f4477a1af3.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-b5f4477a1af3.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-b5f4477a1af3.png)
 
-Select `Create` and provide a recognizable name, for example: Windows - Drive Mappings Continue to the configuration settings.
+Then click `Next` to go to the next tab and select `User configuration` and open the `Network Drive Mappings` folder.
 
----
+[![jv-media-8554-dabfeff4ad5f.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-dabfeff4ad5f.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-dabfeff4ad5f.png)
 
-## Step 4: Configure the drive mapping
+Here you can configure which drive letter to use and the corresponding server path. Let's say, we want to configure the Home folder (H:\):
 
-Select **"Add settings"** and locate the settings belonging to the imported Drive Mapping Administrative Template.
+[![jv-media-8554-c383feb50206.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-c383feb50206.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-c383feb50206.png)
 
-Configure the drive letter that you want to deploy and specify its UNC path.
+Make sure the endpoint can connect to the fileserver and authentication actually works. If having Entra joined (no AD servers) endpoints, you may want to also configure Kerberos Cloud Trust.
 
-For example:
+Then advance and assign the policy to the users which need to access the Home folder. As this is a User Configuration setting, you must define users. An addition is that users get specfic security to the network drives for authentication.
 
-{{< card code=true header="Plain text" lang="text" >}}
-Drive letter: H:
-Remote path: \\jv-file-srv01\home
-{{< /card >}}
-
-Additional drive letters can be configured in the same profile, for example:
-
-{{< card code=true header="Plain text" lang="text" >}}
-H: -> \\jv-file-srv01\home
-P: -> \\jv-file-srv01\projects
-S: -> \\jv-file-srv01\scans
-{{< /card >}}
-
-Make sure that the UNC paths are reachable from the devices receiving the configuration. Devices outside the corporate network may therefore require something such as a VPN connection before the mapped drives become usable.
+My advice is to create separate policies for every network drive, so you can define per drive which users get them.
 
 ---
 
-## Step 5: Assign the policy
+## Step 5: Verify the drive mapping
 
-After configuring the required drive mappings, continue to `Assignments`.
-
-Assign the policy to the Microsoft Entra ID group containing the users or devices that need the mapped drives.
-
-Finish creating the policy.
-
-Intune will now deliver the configuration to the targeted Windows devices during MDM synchronization.
+Once the policy has applied, the computer must be restarted before the drive will pop-up in the File Explorer. The configured network drive should now be visible with the drive letter that was configured in the Intune policy.
 
 ---
 
-## Step 6: Verify the drive mapping
+## Why ADMX instead of a PowerShell script?
 
-Once the policy has applied, sign out and sign back into Windows if the drive doesn't appear immediately.
+You could deploy drive mappings using PowerShell, but using an ADMX-backed policy keeps the configuration inside Intune's policy management model. ADMX-backed policies allow settings normally represented by Administrative Templates to be exposed through MDM. Windows then processes these policies through the Policy configuration service provider instead of requiring the traditional Group Policy infrastructure.
 
-Open File Explorer and select **"This PC"**.
-
-The configured network drive should now be visible with the drive letter that was configured in the Intune policy.
-
-Opening one of these drives should connect the user to the corresponding SMB share.
-
----
-
-## Why use an ADMX instead of a PowerShell script?
-
-You could deploy drive mappings using PowerShell, but using an ADMX-backed policy keeps the configuration inside Intune's policy management model.
-
-ADMX-backed policies allow settings normally represented by Administrative Templates to be exposed through MDM. Windows then processes these policies through the Policy configuration service provider instead of requiring the traditional Group Policy infrastructure.
-
-This fits nicely in environments where Windows devices are Entra joined and Intune managed, but users still depend on traditional file servers during a migration towards cloud storage.
-
-It also makes the drive mappings easier to manage as configuration rather than relying on a script that needs to create the mappings separately.
+In my experience this option works a lot better than creating PowerShell scripts for the drives. It also makes the drive mappings easier to manage as configuration rather than relying on a script that needs to create the mappings separately. Also PowerShell scripts cannot be changed that easy through the Intune portal, requires you to re-upload the script again after a change.
 
 ---
 
@@ -187,7 +146,7 @@ It also makes the drive mappings easier to manage as configuration rather than r
 
 Traditional network drives can still be used on Microsoft Entra joined and Intune-managed Windows devices. By importing a custom Drive Mapping ADMX and ADML template into Intune, we can expose drive mapping settings as an Intune configuration policy and assign the required drive letters and UNC paths to our users or devices. This can be especially useful during a transition from traditional Active Directory management to cloud-native endpoint management while SMB file shares are still in use.
 
-In my opinion this is the best scenario to add SMB network drives to your Entra joined endpoints. I have tried multiple setups and concluded that this works te best, at least for my requirements.
+In my opinion this is the best scenario to add SMB network drives to your Entra joined endpoints. I have tried multiple setups and concluded that this works te best, at least for my requirements, but also requires you to configure Kerberos Cloud Trust.
 
 Thank you for reading this post and I hope it was helpful!
 
