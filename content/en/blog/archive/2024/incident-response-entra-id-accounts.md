@@ -1,12 +1,12 @@
 ---
-title: "Incident Response for Entra ID Accounts"
+title: "Incident Response Example plan for Entra ID Accounts"
 slug: "incident-response-entra-id-accounts"
 date: 2024-07-01
 tags:
 - Tools and Scripts
 categories:
 - Microsoft Entra
-description: "In this guide, I will explain the steps you can follow when an Entra ID account is suspected to be compromised. This guide can also be used as a checklist during investigations to verify whether an account is healthy and to identify what actions an attacker may have performed."
+description: "In this guide, I will explain the steps you could follow when an Entra ID account is suspected to be compromised. This guide can also be used as a checklist during investigations to verify whether an account is healthy and to identify what actions an attacker may have performed."
 ---
 
 ### Overview
