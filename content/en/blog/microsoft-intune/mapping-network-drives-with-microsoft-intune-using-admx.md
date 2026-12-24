@@ -1,7 +1,7 @@
 ---
 title: "Mapping Network Drives with Microsoft Intune using ADMX"
 slug: "mapping-network-drives-with-microsoft-intune-using-admx"
-date: 2026-12-16
+date: 2026-12-31
 tags:
 - Step by Step guides
 categories:
@@ -112,7 +112,7 @@ Select the `Imported Administrative Templates` section to make use of the settin
 
 [![jv-media-8554-b5f4477a1af3.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-b5f4477a1af3.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-b5f4477a1af3.png)
 
-Then click `Next` to go to the next tab and select `User configuration` and open the `Network Drive Mappings` folder.
+Then click `Next` to go to the next tab and select `User configuration` and open the  ``Network Drive Mappings` folder.
 
 [![jv-media-8554-dabfeff4ad5f.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-dabfeff4ad5f.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-dabfeff4ad5f.png)
 
@@ -131,6 +131,8 @@ My advice is to create separate policies for every network drive, so you can def
 ## Step 5: Verify the drive mapping
 
 Once the policy has applied, the computer must be restarted before the drive will pop-up in the File Explorer. The configured network drive should now be visible with the drive letter that was configured in the Intune policy.
+
+[![jv-media-8554-50dace93d470.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-50dace93d470.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/mapping-network-drives-with-microsoft-intune-using-admx/jv-media-8554-50dace93d470.png)
 
 ---
 
