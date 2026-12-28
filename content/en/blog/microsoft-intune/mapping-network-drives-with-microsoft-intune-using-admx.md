@@ -1,7 +1,7 @@
 ---
 title: "Mapping Network Drives with Microsoft Intune using ADMX"
 slug: "mapping-network-drives-with-microsoft-intune-using-admx"
-date: 2026-12-31
+date: 2027-01-07
 tags:
 - Step by Step guides
 categories:
