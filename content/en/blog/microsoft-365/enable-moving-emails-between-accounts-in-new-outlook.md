@@ -1,7 +1,7 @@
 ---
 title: "Enable Moving Emails Between Accounts in New Outlook"
 slug: "enable-moving-emails-between-accounts-new-outlook"
-date: 2026-12-28
+date: 2026-12-29
 tags:
 - Step by Step guides
 categories:
