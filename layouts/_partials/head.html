@@ -29,7 +29,7 @@
     display: flex;
     align-items: center;
     align-self: center;
-    margin-inline-start: 0 !important;
+    margin-inline: 0 !important;
     padding: 0 !important;
     min-width: 0;
     width: auto;
@@ -38,14 +38,21 @@
     margin-inline-end: 0 !important;
     padding-inline-end: 0 !important;
   }
+  .td-navbar .nav-item:has(> button.jv-theme) + :is(.nav-item, .td-search),
+  .td-navbar .nav-item:has(> .dropdown > button.jv-theme) + :is(.nav-item, .td-search) {
+    margin-inline-start: 0 !important;
+    padding-inline-start: 0 !important;
+  }
   .td-navbar button.nav-link.jv-theme {
     position: relative;
     display: grid;
     place-items: center;
     align-self: center;
-    width: 34px;
+    width: 40px;
+    flex: none;
     height: 40px;
     margin: 0;
+    margin-inline-end: .5rem; /* Match the inline padding of the preceding link. */
     line-height: 1;
     border: 0;
     border-radius: 6px;
@@ -65,11 +72,8 @@
     margin: 0;
     vertical-align: middle;
     transform-origin: center;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.9;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    fill: currentColor;
+    stroke: none;
     transition: transform .32s, opacity .22s;
   }
   .jv-theme[aria-pressed="true"] svg:first-child,
@@ -131,8 +135,15 @@
     button.type = 'button';
     button.className = 'nav-link jv-theme';
     button.setAttribute('aria-label', 'Dark mode');
-    button.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12A10 10 0 1 1 12 2A8 8 0 0 0 22 12Z"/></svg>`;
+    button.innerHTML = `
+      <svg aria-hidden="true" viewBox="0 0 128 128">
+        <circle cx="64" cy="64" r="26"/>
+        <path fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"
+          d="M64 8v8 M64 112v8 M8 64h8 M112 64h8 M24.4 24.4l5.7 5.7 M97.9 97.9l5.7 5.7 M24.4 103.6l5.7-5.7 M97.9 30.1l5.7-5.7"/>
+      </svg>
+      <svg aria-hidden="true" viewBox="0 0 128 128">
+        <path d="M44 1C49.8-1 55 4 53 10C40 50 78 88 118 75C124 73 129 78.2 127 84C118.1 110.2 93.3 128 65 128C29.1 128 0 98.9 0 63C0 34.7 17.8 9.9 44 1Z"/>
+      </svg>`;
     button.addEventListener('click', toggle);
     render();
     if (host && host !== nav && !host.matches('ul, ol, .navbar-nav, .td-navbar-container') && !host.querySelector('a[href="/blog/"], .td-search, .navbar-brand')) {
