@@ -204,7 +204,7 @@ Open external URLs in a new tab.
 
       } catch (error) {
         console.warn(
-          'Link kon niet worden gecontroleerd:',
+          'Could not check link:',
           href,
           error
         );
@@ -258,3 +258,7 @@ Open external URLs in a new tab.
 
 {{- /* Editable code blocks, loaded after the page markup has been parsed. */ -}}
 <script defer src="{{ "js/code-block-editor.js" | relURL }}"></script>
+
+{{- if .Site.Params.offlineSearch }}
+{{ partialCached "jv-navbar-search.html" .Site .Site.Language.Lang }}
+{{- end }}

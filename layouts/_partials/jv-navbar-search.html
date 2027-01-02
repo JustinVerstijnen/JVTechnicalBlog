@@ -1,0 +1,16 @@
+{{- /* Generate once per language. Use the same excerpt source as the blog cards. */ -}}
+{{- $pages := slice -}}
+{{- range .RegularPages.ByDate.Reverse -}}
+  {{- if and (ne .Layout "search") (not .Params.exclude_search) (not .Params.search_exclude) (not .Draft) -}}
+    {{- $intro := or .Description .Summary .Plain | plainify | htmlUnescape -}}
+    {{- $words := findRE `\S+` $intro -}}
+    {{- $excerpt := delimit (first 24 $words) " " -}}
+    {{- if gt (len $words) 24 -}}{{- $excerpt = printf "%s…" $excerpt -}}{{- end -}}
+    {{- $terms := slice -}}
+    {{- range .GetTerms "categories" -}}{{- $terms = $terms | append .LinkTitle -}}{{- end -}}
+    {{- range .GetTerms "tags" -}}{{- $terms = $terms | append .LinkTitle -}}{{- end -}}
+    {{- $pages = $pages | append (dict "title" (.Title | plainify | htmlUnescape) "url" .RelPermalink "intro" $excerpt "terms" (delimit $terms " ") "text" (.Plain | replaceRE `\s+` " ")) -}}
+  {{- end -}}
+{{- end -}}
+{{- $index := resources.FromString (printf "jv-search-%s.json" .Language.Lang) ($pages | jsonify) | fingerprint -}}
+<script defer src="{{ "js/jv-navbar-search.js" | relURL }}" data-index="{{ $index.RelPermalink }}" data-limit="{{ .Params.offlineSearchMaxResults | default 7 }}"></script>
