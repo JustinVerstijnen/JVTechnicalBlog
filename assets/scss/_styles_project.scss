@@ -1249,6 +1249,7 @@ nav.foldable-nav .ul-1 .with-child > input:checked ~ label::before { color: #77B
 .jv-post-meta__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem 1.5rem; width: 100%; }
 
 .jv-post-meta__item { display: flex; align-items: center; gap: 0.7rem; min-width: 0; }
+.jv-post-meta__item--updated { grid-column: 1 / -1; }
 
 .jv-post-meta__icon { display: inline-flex; flex: 0 0 1.1rem; width: 1.1rem; height: 1.1rem; color: #4b92cb; }
 

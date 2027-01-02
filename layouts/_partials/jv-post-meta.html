@@ -78,5 +78,24 @@
         </div>
       </div>
     {{ end }}
+
+    {{ if not .Lastmod.IsZero }}
+      <div class="jv-post-meta__item jv-post-meta__item--updated">
+        <span class="jv-post-meta__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l3 2"></path>
+          </svg>
+        </span>
+        <div class="jv-post-meta__content">
+          <span class="jv-post-meta__label">{{ T "post_last_mod" }}</span>
+          <div class="jv-post-meta__value jv-post-meta__terms">
+            <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format .Site.Params.time_format_blog }}</time>
+            {{ with .GitInfo }}
+              (<a href="{{ $.Site.Params.github_repo }}/commit/{{ .Hash }}" title="{{ .Subject }}">{{ .AbbreviatedHash }}</a>)
+            {{ end }}
+          </div>
+        </div>
+      </div>
+    {{ end }}
   </div>
 </header>
