@@ -7,7 +7,7 @@ categories:
 - Azure Master Class
 tags:
 - Concepts
-description: "This chapter is about the term `Cloud` and the fundamentals of Microsoft Azure and Cloud Services in general."
+description: "This chapter is about the term Cloud and the fundamentals of Microsoft Azure and Cloud Services in general."
 weight: 1
 ---
 
@@ -46,11 +46,11 @@ What is important to understand about different cloud services is that as a cust
 In general, there are three main types of cloud services:
 
 1. **Infrastructure-as-a-Service (IaaS)**: With IaaS, a company/customer is only responsible for the operating system layer and above. The infrastructure is provided as a service and is managed by the provider.
-    1. _Examples:_ Virtual machines, Virtual Desktop, Virtual network, SQL on VM
-2. **Platform-as-a-Service (PaaS)**: With PaaS, a company/customer is only responsible for the applications and data.
-    1. _Examples:_ Azure SQL, Cosmos DB
+    -  _Examples:_ Virtual machines, Virtual Desktop, Virtual network, SQL on VM
+2. **Platform-as-a-Service (PaaS)**: With PaaS, a company/customer is only responsible for the applications and data. Hosting, infrastructure and operating system are managed by the PaaS provider.
+   - _Examples:_ Azure SQL, Cosmos DB, Azure Bastion
 3. **Software-as-a-Service (SaaS)**: With SaaS, a company/customer is only responsible for the configuration and permissions of the software. All underlying infrastructure and software are managed by the provider.
-    1. _Examples:_ Microsoft 365, Dynamics 365, Power Platform, AFAS Online, TOPdesk
+   - _Examples:_ Microsoft 365, Dynamics 365, Power Platform, Teams, SharePoint or 3rd party applications like Salesforce
 
 And we call self hosted servers:
 
@@ -71,9 +71,9 @@ Good consultation with the customer and solid technical insight will help provid
 
 Other good scenarios for choosing the Public Cloud include:
 
-* **Predicted or unpredictable scaling**
-* **Rapidly growing companies**
-* **On-and-off scenarios**, such as seasons, during the Olympics or the FIFA World Cup.
+- Predicted or unpredictable scaling
+- Rapidly growing companies
+- On-and-off scenarios, such as seasons, during the Olympics or the FIFA World Cup.
 
 ---
 
@@ -120,7 +120,9 @@ Most services in Microsoft Azure are "serverless." This means you use a service 
 
 Microsoft Azure works with the "Pay-as-you-go" model. This means you pay based on the usage of the cloud service and its resources. This makes the platform very flexible in terms of pricing.
 
-[![jv-media-450-150ee8daf588.png](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/amc-module-1-fundamentals-of-cloud-and-microsoft-azure-450/jv-media-450-150ee8daf588.png)](https://sajvwebsiteblobstorage.blob.core.windows.net/blog/amc-module-1-fundamentals-of-cloud-and-microsoft-azure-450/jv-media-450-150ee8daf588.png)
+<a href="https://sajvwebsiteblobstorage.blob.core.windows.net/blog/amc-module-1-fundamentals-of-cloud-and-microsoft-azure-450/jv-media-450-b0a5c2995fdf.png">
+  <img src="https://sajvwebsiteblobstorage.blob.core.windows.net/blog/amc-module-1-fundamentals-of-cloud-and-microsoft-azure-450/jv-media-450-b0a5c2995fdf.png" width="500" style="max-width: 100%; height: auto;" alt="Microsoft Azure">
+</a>
 
 Billing by Azure to a customer or reseller happens at the Subscription level, and payment methods are quite limited, usually to various types of credit cards.
 
@@ -187,7 +189,7 @@ The table below shows which services can be categorized under the above concepts
 
 ## Summary Module 1
 
-Microsoft Azure is a Infrastructure-as-a-service platform which is cloud based. It focusses primairly on replacing your infrastructure and hosting it in the cloud. This goes further than hosting a virtual machine or hosting a file storage.
+Microsoft Azure is an `Infrastructure-as-a-service` (IaaS) platform which is cloud based. It focusses primairly on replacing your infrastructure and hosting it in the cloud. This goes further than hosting a virtual machine or hosting a file storage.
 
 To go back to the navigation page: <https://justinverstijnen.nl/blog/azure-master-class/>
 
