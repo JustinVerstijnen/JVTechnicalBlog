@@ -23,7 +23,30 @@
     return hits.sort((a,b) => b.score - a.score).slice(0,limit).map(hit => hit.page);
   }
 
+  // Move the existing clouds, keeping links, counts and the mobile collapse intact.
+  function moveTopics() {
+    const left = document.querySelector('.td-sidebar');
+    const right = document.querySelector('.td-sidebar-toc');
+    if (!left || !right) return;
+    const nav = left.querySelector('.td-sidebar-nav') ||
+      left.querySelector('#td-section-nav, nav.foldable-nav, nav');
+    if (!nav) return;
+    const clouds = Array.from(right.querySelectorAll('.taxonomy-terms-cloud'))
+      .filter(el => !el.parentElement.closest('.taxonomy-terms-cloud'));
+    if (!clouds.length) return;
+    const topics = document.createElement('div');
+    topics.className = 'jv-sidebar-topics';
+    for (const cloud of clouds) {
+      const title = cloud.previousElementSibling;
+      if (title && title.matches('.taxonomy-title')) topics.append(title);
+      topics.append(cloud);
+    }
+    if (nav.matches('ul, ol')) nav.after(topics);
+    else nav.append(topics);
+  }
+
   function mount() {
+    moveTopics();
     const old = document.querySelector('.td-navbar input.td-search__input, .td-navbar .td-search input, .td-navbar input.td-search-input, .td-navbar input[type="search"]');
     const nav = document.querySelector('.td-navbar');
     if (!nav || !config.index) return;
@@ -135,7 +158,16 @@
         link.setAttribute('aria-selected','false');
         const title = document.createElement('strong');
         title.textContent = page.title;
-        link.append(title);
+        const heading = document.createElement('div');
+        heading.className = 'jv-result-heading';
+        heading.append(title);
+        for (const category of page.categories || []) {
+          const label = document.createElement('small');
+          label.className = 'jv-result-category';
+          label.textContent = category;
+          heading.append(label);
+        }
+        link.append(heading);
         if (page.intro) {
           const intro = document.createElement('span');
           intro.textContent = page.intro;

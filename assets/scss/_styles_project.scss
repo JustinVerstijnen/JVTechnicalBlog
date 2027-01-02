@@ -1918,7 +1918,25 @@ body:not(.home-navbar-transparent) .td-navbar .td-search__input:focus, body:not(
   }
 }
 
-/* Categories and Tags in the right sidebar only. */
+/* Shared by the sidebar clouds, including the original no-script location. */
+.td-sidebar .jv-sidebar-topics {
+  width: 100%;
+  min-width: 0;
+  padding: .25rem .4rem 1.5rem 0;
+  white-space: normal;
+  .taxonomy-terms-cloud { display: block; margin: 0; padding: 0; }
+  .taxonomy-title {
+    display: block;
+    margin: 1rem 0 .65rem;
+    padding-bottom: .28rem;
+    border-bottom: 1px solid var(--bs-border-color);
+    font-size: .925rem;
+    font-weight: 600;
+    color: var(--bs-body-color);
+  }
+  .taxonomy-term a { color: inherit !important; }
+}
+.td-sidebar .jv-sidebar-topics .taxonomy-terms-cloud .taxonomy-term,
 .td-sidebar-toc .taxonomy-terms-cloud .taxonomy-term {
   position: relative;
   clip-path: none;
@@ -2078,4 +2096,26 @@ body .jv-search.jv-mobile-field {
   position:fixed; left:12px; right:12px; z-index:1051;
   width:auto; max-width:none; background:var(--jv-paper);
   input { font-size:16px; }
+}
+
+body .jv-results .jv-result-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  strong { min-width: 0; }
+  .jv-result-category {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 20px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(119,176,222,.25);
+    color: #295f8a;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    [data-bs-theme='dark'] & { color: #acd7fb; }
+  }
 }
