@@ -19,38 +19,118 @@
     color: CanvasText;
   }
 
-  @media (prefers-color-scheme: dark) {
-    html {
-      background: #0b0d12;
-      color: #e6e6e6;
-    }
-  }
-
   html[data-theme-init] * {
     transition: none !important;
   }
+
+  .td-navbar .jv-theme {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    vertical-align: middle;
+    width: 38px;
+    height: 38px;
+    margin: 0 3px;
+    border: 0;
+    border-radius: 6px;
+    color: #fff;
+    background: rgba(255,255,255,.13);
+    cursor: pointer;
+    transition: background-color .25s, transform .15s;
+  }
+  .td-navbar .jv-theme[aria-pressed="true"] { background: rgba(21,57,82,.6); }
+  .td-navbar .jv-theme:hover { background: rgba(255,255,255,.25); }
+  .td-navbar .jv-theme:active { transform: scale(.94); }
+  .jv-theme:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .jv-theme svg {
+    position: absolute;
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .32s, opacity .22s;
+  }
+  .jv-theme[aria-pressed="true"] svg:first-child,
+  .jv-theme[aria-pressed="false"] svg:last-child {
+    opacity: 0;
+    transform: rotate(-80deg) scale(.5);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .td-navbar .jv-theme, .jv-theme svg { transition: none; }
+  }
 </style>
 
-{{/* Set theme attribute before CSS loads to prevent flash */ -}}
 <script>
-  (function() {
-    const themeKey = 'td-color-theme';
-    const storedTheme = localStorage.getItem(themeKey);
+(() => {
+  const root = document.documentElement;
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  const system = () => media.matches ? 'dark' : 'light';
+  const key = 'jv-theme-tab';
+  let override = null;
+  let button;
 
-    let theme = storedTheme || (
-      window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light'
-    );
+  function restore() {
+    try { override = sessionStorage.getItem(key); } catch {}
+    if (override !== 'dark' && override !== 'light') override = null;
+    render();
+  }
 
-    if (theme === 'auto') {
-      theme = window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light';
+  function render() {
+    if (override === system()) {
+      override = null;
+      try { sessionStorage.removeItem(key); } catch {}
     }
+    const theme = override || system();
+    root.setAttribute('data-bs-theme', theme);
+    root.style.colorScheme = theme;
+    if (button) {
+      button.setAttribute('aria-pressed', String(theme === 'dark'));
+      button.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+  }
 
-    document.documentElement.setAttribute('data-bs-theme', theme);
-  })();
+  function toggle() {
+    override = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+    try { sessionStorage.setItem(key, override); } catch {}
+    render();
+  }
+
+  restore();
+  media.addEventListener('change', render);
+  window.addEventListener('pageshow', restore);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.querySelector('.td-navbar');
+    if (!nav) return;
+    const marker = nav.querySelector('[data-bs-theme-value], [data-theme-value], [data-theme="auto"], #bd-theme, #td-theme, .td-light-dark-menu, .td-theme-menu, .td-theme-toggle, [id*="theme" i][data-bs-toggle="dropdown"]')
+      || Array.from(nav.querySelectorAll('.dropdown-menu')).find(menu => /light/i.test(menu.textContent) && /dark/i.test(menu.textContent));
+    const host = marker && (marker.closest('.dropdown, .nav-item, .td-light-dark-menu, .td-theme-menu') || marker.parentElement);
+    button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'jv-theme';
+    button.setAttribute('aria-label', 'Dark mode');
+    button.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a7.5 7.5 0 0 0 10 10Z"/></svg>`;
+    button.addEventListener('click', toggle);
+    render();
+    if (host && host !== nav && !host.matches('ul, ol, .navbar-nav, .td-navbar-container') && !host.querySelector('a[href="/blog/"], .td-search, .navbar-brand')) {
+      host.replaceChildren(button);
+    } else {
+      const list = nav.querySelector('.navbar-nav');
+      if (list) {
+        const item = document.createElement('li');
+        item.className = 'nav-item';
+        item.append(button);
+        list.append(item);
+      } else {
+        nav.append(button);
+      }
+    }
+  }, { once: true });
+})();
 </script>
 
 {{ end -}}
