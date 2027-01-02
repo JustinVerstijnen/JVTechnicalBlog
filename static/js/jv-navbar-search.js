@@ -25,8 +25,11 @@
 
   function mount() {
     const old = document.querySelector('.td-navbar input.td-search__input, .td-navbar .td-search input, .td-navbar input.td-search-input, .td-navbar input[type="search"]');
-    if (!old || !config.index) return;
-    const target = old.closest('.td-search') || old.closest('form') || old;
+    const nav = document.querySelector('.td-navbar');
+    if (!nav || !config.index) return;
+    const home = nav.querySelector('a.nav-link[href="/"], a.nav-link[href="https://justinverstijnen.nl/"]') ||
+      Array.from(nav.querySelectorAll('a.nav-link')).find(a => a.textContent.trim() === 'Home');
+    const target = old && (old.closest('.td-search') || old.closest('form') || old);
     const box = document.createElement('div');
     box.className = 'jv-search';
     box.setAttribute('role','search');
@@ -40,17 +43,66 @@
     panel.innerHTML = '<div role="status" aria-live="polite"></div><div id="jv-options" role="listbox" aria-label="Search results"></div>';
     const status = panel.firstElementChild, list = panel.lastElementChild;
     document.body.append(panel);
-    target.replaceWith(box);
+    // Use a single input, even when the theme hides its desktop search slot.
+    const slot = document.createElement('span');
+    slot.style.display = 'contents';
+    if (target) target.replaceWith(slot);
+    else nav.append(slot);
+    slot.append(box);
+    const links = nav.querySelector('.navbar-nav');
+    const mobile = document.createElement(links ? 'li' : 'div');
+    mobile.className = 'jv-mobile-item';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'nav-link jv-mobile-toggle';
+    toggle.setAttribute('aria-label','Search articles');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.append(box.querySelector('svg').cloneNode(true));
+    mobile.append(toggle);
+    (links || nav).append(mobile);
+    let compact = false;
+    function layout() {
+      const narrow = innerWidth < 768 || !slot.parentElement.getClientRects().length;
+      if (narrow !== compact) {
+        close();
+        compact = narrow;
+        box.classList.toggle('jv-mobile-field',compact);
+        (compact ? document.body : slot).append(box);
+      }
+      mobile.hidden = !compact;
+      box.hidden = compact && panel.hidden;
+      position();
+    }
+    function focusSearch() {
+      if (compact) {
+        box.hidden = false;
+        toggle.setAttribute('aria-expanded','true');
+      }
+      input.focus();
+      input.select();
+    }
+    toggle.addEventListener('click',() => {
+      if (panel.hidden) focusSearch();
+      else close();
+    });
     let pages, loading, active = -1, timer;
     function position() {
       if (panel.hidden) return;
+      const viewport = document.documentElement.clientWidth || innerWidth;
+      if (compact) box.style.top = Math.max(8,nav.getBoundingClientRect().bottom + 6) + 'px';
+      else box.style.removeProperty('top');
       const rect = box.getBoundingClientRect();
       if (!rect.width || rect.bottom < 0 || rect.top >= innerHeight) {close(); return;}
-      const width = Math.min(390,innerWidth - 24);
-      panel.style.width = width + 'px';
-      panel.style.left = Math.max(12, Math.min(rect.right - width,innerWidth - width - 12)) + 'px';
+      const anchor = home && home.getBoundingClientRect();
+      const aligned = !compact && anchor && anchor.width && anchor.left < rect.left &&
+        anchor.bottom > rect.top && anchor.top < rect.bottom;
+      const right = compact ? viewport - 12 : Math.min(rect.right, viewport - 12);
+      const left = Math.max(12, aligned ? anchor.left : compact ? 12 : right - 660);
+      panel.style.width = Math.max(0,right - left) + 'px';
+      panel.style.left = left + 'px';
       panel.style.top = rect.bottom + 9 + 'px';
-      panel.style.maxHeight = Math.max(0,Math.min(430,innerHeight - rect.bottom - 21)) + 'px';
+      const height = window.visualViewport ? window.visualViewport.height + window.visualViewport.offsetTop : innerHeight;
+      panel.style.maxHeight = Math.max(0,Math.min(500,height - rect.bottom - 21)) + 'px';
     }
     function reset() {
       active = -1;
@@ -61,6 +113,10 @@
     function close() {
       clearTimeout(timer);
       panel.hidden = true;
+      if (compact) {
+        box.hidden = true;
+        toggle.setAttribute('aria-expanded','false');
+      }
       input.setAttribute('aria-expanded','false');
       reset();
     }
@@ -119,7 +175,7 @@
     });
     input.addEventListener('keydown',event => {
       if (event.isComposing) return;
-      if (event.key === 'Escape') {event.preventDefault(); close(); input.blur(); return;}
+      if (event.key === 'Escape') {event.preventDefault(); close(); input.blur(); if (compact) toggle.focus(); return;}
       if (event.key === 'Tab') {close(); return;}
       if (!['ArrowDown','ArrowUp','Enter'].includes(event.key)) return;
       event.preventDefault();
@@ -137,20 +193,22 @@
     document.addEventListener('keydown',event => {
       if (event.key !== '/' || event.ctrlKey || event.altKey || event.metaKey || event.isComposing ||
           event.target.isContentEditable || event.target.closest('input, textarea, select, [role="textbox"]') ||
-          !input.getClientRects().length) return;
+          (!compact && !input.getClientRects().length)) return;
       event.preventDefault();
       event.stopPropagation();
-      input.focus();
-      input.select();
+      focusSearch();
     },true);
     function outside(event) {
-      if (!box.contains(event.target) && !panel.contains(event.target)) close();
+      if (!mobile.contains(event.target) && !box.contains(event.target) && !panel.contains(event.target)) close();
     }
     document.addEventListener('pointerdown',outside);
     document.addEventListener('focusin',outside);
-    window.addEventListener('resize',position);
+    layout();
+    window.addEventListener('resize',layout);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize',position);
+    if (window.ResizeObserver) new ResizeObserver(layout).observe(nav);
     window.addEventListener('scroll',position,true);
-    window.addEventListener('pageshow',close);
+    window.addEventListener('pageshow',() => { close(); layout(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',mount);
   else mount();

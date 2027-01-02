@@ -113,7 +113,7 @@ params:
     navbar_translucent_over_cover_disable: true
     sidebar_menu_foldable: true
     sidebar_menu_compact: false
-    sidebar_search_disable: false
+    sidebar_search_disable: true
     showLightDarkModeMenu: true
     feedback:
       enable: false
