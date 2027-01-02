@@ -43,6 +43,29 @@
     }
     if (nav.matches('ul, ol')) nav.after(topics);
     else nav.append(topics);
+
+    // Use the rendered section heading, including responsive Docsy styles.
+    const reference = left.querySelector('a[href="/blog/"], a[href="/blog"], a[href="https://justinverstijnen.nl/blog/"]') ||
+      left.querySelector('.td-sidebar-nav__section-title a, a.td-sidebar-nav__section-title') ||
+      left.querySelector('.td-sidebar-nav__section-title') ||
+      right.querySelector('.td-toc .td-toc__title, .td-toc h2');
+    if (!reference) return;
+    const titles = topics.querySelectorAll('.taxonomy-title, .taxonomy-title a, .taxonomy-title > span');
+    const properties = ['font-family', 'font-size', 'font-weight', 'font-style',
+      'line-height', 'letter-spacing', 'text-transform', 'color'];
+    function syncTitles() {
+      const style = getComputedStyle(reference);
+      for (const property of properties) {
+        const value = style.getPropertyValue(property);
+        for (const title of titles) title.style.setProperty(property, value, 'important');
+      }
+    }
+    syncTitles();
+    new MutationObserver(syncTitles).observe(document.documentElement, {
+      attributes: true, attributeFilter: ['data-bs-theme']
+    });
+    window.addEventListener('resize', syncTitles);
+    reference.addEventListener('transitionend', syncTitles);
   }
 
   function mount() {
